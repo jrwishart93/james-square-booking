@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, createElement } from 'react';
+import { useEffect, useRef, useState, createElement, type ElementType } from 'react';
 import Image from 'next/image';
 import Script from 'next/script';
 import { motion, useReducedMotion } from 'framer-motion';
@@ -77,7 +77,7 @@ export default function SurveyExplorer({ buildings }: { buildings: SurveyBuildin
             <Image src="/images/buildingimages/Day-drone-js.png" alt="Aerial photograph of James Square, Edinburgh" fill className="object-cover" sizes="(min-width: 1024px) 1000px, 100vw" priority />
           ) : modelUrl ? (
             <>
-              {createElement('model-viewer' as React.ElementType, {
+              {createElement('model-viewer' as ElementType, {
                 key: viewerKey,
                 src: modelUrl,
                 alt: 'Interactive Blender model of James Square, Caledonian Crescent, Edinburgh',
