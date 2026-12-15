@@ -143,6 +143,33 @@ const OwnersPage = () => {
             </AnimatePresence>
           </GlassCard>
 
+          <GlassCard title="Understanding the building survey" titleClassName="text-slate-800/80 dark:text-slate-100/90" className="bg-white/80 border-white/80 dark:bg-slate-900/30">
+            <div className="space-y-5 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+              <p className="text-xs font-semibold uppercase tracking-widest text-cyan-700 dark:text-cyan-300">Planning for the future of James Square</p>
+              <p>We appreciate that the recent building survey may cause concern. Its purpose is to help owners understand the condition of our buildings and plan maintenance and funding over the years ahead.</p>
+              <div className="rounded-2xl border border-cyan-700/15 bg-cyan-50/70 p-4 dark:bg-cyan-950/30">
+                <h3 className="font-semibold text-slate-900 dark:text-white">Estimates, not confirmed bills</h3>
+                <p className="mt-2">The figures are indicative budgeting allowances, not contractor quotations, approved expenditure or confirmed individual owner contributions. They should be treated as cautious planning estimates, allowing for potentially costly scenarios, rather than guaranteed final costs. Further investigations, agreed scopes and competitive quotations will help establish actual costs.</p>
+              </div>
+              <h3 className="font-semibold text-slate-900 dark:text-white">Not everything needs to happen now</h3>
+              <p>The recommendations cover a ten-year planning horizon. They do not mean that all works must be undertaken immediately. The aim is to prioritise essential repairs, then develop a manageable programme of future works, subject to professional advice and owner decisions.</p>
+              <div className="grid gap-3 sm:grid-cols-3">
+                {[
+                  ['1. Essential works', 'Identify urgent repairs and establish the initial funding required.'],
+                  ['2. Plan ahead', 'Obtain competitive quotations and agree a realistic maintenance programme.'],
+                  ['3. Build up funds', 'Where safe and practical, schedule future repairs to allow time to collect funds in advance.'],
+                ].map(([title, body]) => <div key={title} className="rounded-xl border border-black/5 bg-slate-50 p-4 dark:border-white/10 dark:bg-white/5"><h4 className="font-semibold text-slate-900 dark:text-white">{title}</h4><p className="mt-2">{body}</p></div>)}
+              </div>
+              <p>Some initial funding is likely to be needed for essential works. The hope is that other projects can be planned over the coming years, reducing unexpected expenditure without delaying safety-critical repairs.</p>
+              <div className="rounded-2xl border border-slate-200 p-4 dark:border-white/15">
+                <h3 className="font-semibold text-slate-900 dark:text-white">Protecting owners&apos; financial interests</h3>
+                <p className="mt-2">Please keep the survey cost estimates confidential and do not share them with prospective contractors, tradespeople or companies tendering for work. Publishing our budget allowances to bidders could influence quotations. Relevant technical findings can still be shared with professionals through the appropriate channels.</p>
+              </div>
+              <p>The survey is a starting point for discussion and planning, not a commitment to carry out every recommended project immediately.</p>
+              <Link href="/survey" className="inline-flex rounded-full bg-cyan-700 px-5 py-3 font-semibold text-white hover:bg-cyan-800">View building survey (access code required)</Link>
+            </div>
+          </GlassCard>
+
           <Link href="/pool3d" className="block group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500/50 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent rounded-3xl">
             <GlassCard
               title="Pool 3D models for owners"
