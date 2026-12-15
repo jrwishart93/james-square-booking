@@ -2,6 +2,8 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
+import Script from 'next/script';
+import { createElement, type ElementType } from 'react';
 import {
   motion,
   AnimatePresence,
@@ -742,6 +744,57 @@ function NewToJamesSquare({ reduceMotion }: { reduceMotion: boolean }) {
 /** ------------------------------------------------
  *  Page
  *  ------------------------------------------------ */
+function HomeModel() {
+  const [active, setActive] = useState(false);
+  const [available, setAvailable] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [reset, setReset] = useState(0);
+  const [spin, setSpin] = useState(true);
+  const frame = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  useEffect(() => {
+    let live = true;
+    fetch('/models/james_square_model.glb', { method: 'HEAD', cache: 'no-store' })
+      .then(r => { if (live) setAvailable(r.ok && !r.headers.get('content-type')?.includes('text/html')); })
+      .catch(() => {});
+    return () => { live = false; };
+  }, []);
+  return (
+    <section className="mx-auto mt-8 max-w-6xl sm:mt-12" aria-labelledby="home-model-title">
+      <div className={glass + ' overflow-hidden p-4 sm:p-6'}>
+        <p className="text-xs font-semibold uppercase tracking-widest text-neutral-500 dark:text-neutral-400">Interactive experience</p>
+        <h2 id="home-model-title" className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Explore James Square in 3D</h2>
+        <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-300">Discover the buildings and courtyard from a different perspective.</p>
+        <div ref={frame} className="relative mt-5 aspect-[4/3] min-h-[300px] overflow-hidden rounded-2xl bg-slate-200 sm:aspect-[16/9]">
+          {active && !failed ? <>
+            <Script src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js" type="module" strategy="afterInteractive" onReady={() => setReady(true)} onError={() => setFailed(true)} />
+            {ready ? createElement('model-viewer' as ElementType, {
+              key: reset, src: '/models/james_square_model.glb', alt: 'Interactive exterior model of James Square',
+              'camera-controls': '', 'touch-action': 'pan-y', 'camera-orbit': '25deg 58deg auto',
+              'auto-rotate': spin && !reduce ? '' : undefined, 'rotation-per-second': '4deg',
+              'shadow-intensity': '0.6', style: {width:'100%',height:'100%',display:'block'},
+              ref: (node: HTMLElement | null) => { if (node) node.addEventListener('error', () => setFailed(true), {once:true}); }
+            }) : <p role="status" className="p-6 text-slate-800">Loading 3D viewer…</p>}
+            <div className="absolute bottom-3 left-3 right-3 flex flex-wrap gap-2">
+              <button onClick={() => setActive(false)} className="rounded-full bg-slate-950/85 px-4 py-2 text-xs font-semibold text-white">Aerial view</button>
+              <button onClick={() => setSpin(v => !v)} className="rounded-full bg-slate-950/85 px-4 py-2 text-xs font-semibold text-white">{spin ? 'Pause rotation' : 'Rotate'}</button>
+              <button onClick={() => setReset(v => v + 1)} className="rounded-full bg-slate-950/85 px-4 py-2 text-xs font-semibold text-white">Reset view</button>
+              <button onClick={() => { if (frame.current?.requestFullscreen) void frame.current.requestFullscreen().catch(() => {}); }} className="rounded-full bg-slate-950/85 px-4 py-2 text-xs font-semibold text-white">Full screen</button>
+            </div>
+          </> : <>
+            <Image src="/images/buildingimages/Day-drone-js.png" alt="Aerial photograph of James Square" fill sizes="(min-width: 1152px) 1100px, 100vw" className="object-cover" />
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-slate-950/40 p-5 text-center text-white">
+              {available ? <button onClick={() => {setFailed(false);setActive(true);}} className="rounded-full bg-white px-6 py-3 text-sm font-bold text-slate-950">{failed ? 'Retry 3D viewer' : 'Explore in 3D'}</button> : <span className="rounded-full bg-slate-950/70 px-5 py-3 text-sm font-semibold">3D model coming soon</span>}
+            </div>
+          </>}
+        </div>
+        <p className="mt-3 text-xs text-neutral-500 dark:text-neutral-400">Drag to rotate and pinch or scroll to zoom in 3D. Architectural visualisation, not a measured survey.</p>
+      </div>
+    </section>
+  );
+}
+
 export default function HomePageClient() {
   const reduceMotion = Boolean(useReducedMotion());
   // Scroll-linked parallax: the photo drifts slower than the page and the title lifts away.
@@ -843,6 +896,8 @@ export default function HomePageClient() {
           </motion.div>
         </motion.div>
       </section>
+
+      <HomeModel />
 
       {/* COMMUNITY WHATSAPP INVITATION */}
       {featuredIds.has('community-whatsapp') ? (
