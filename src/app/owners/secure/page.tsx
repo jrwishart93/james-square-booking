@@ -186,6 +186,7 @@ const OwnersSecurePage = () => {
               title="Documents and reports"
               description="Reference documents and supporting reports for owners are grouped separately from meeting updates."
             >
+              <Link href="/owners/secure/building-survey" className="block rounded-2xl border border-cyan-500/30 bg-cyan-500/10 p-5 transition hover:bg-cyan-500/15"><h3 className="text-lg font-semibold text-slate-900 dark:text-white">Building survey &amp; maintenance</h3><p className="mt-2 text-sm text-slate-600 dark:text-slate-300">Visit the dedicated building survey area.</p></Link>
               <SurveyDocumentsSection />
             </OwnerSectionGroup>
           </motion.div>
