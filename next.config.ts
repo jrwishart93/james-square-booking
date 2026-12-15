@@ -119,6 +119,14 @@ const nextConfig: NextConfig = {
             },
           ]),
       {
+        // The survey may contain owners-only content. Never cache pages or index them.
+        source: "/survey/:path*",
+        headers: [
+          { key: "Cache-Control", value: "private, no-store, max-age=0" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+        ],
+      },
+      {
         // Never let a proxy or CDN cache an authenticated API response.
         source: "/api/:path*",
         headers: [
@@ -161,6 +169,7 @@ const withPWAConfig = withPWA({
   runtimeCaching: [
     // Private committee responses must never enter the PWA's default API cache.
     { urlPattern: /\/api\/committee-meetings(?:\/|$)/, handler: "NetworkOnly", method: "GET" },
+    { urlPattern: /\/survey(?:\/|$|\?)/, handler: "NetworkOnly", method: "GET" },
     ...defaultRuntimeCaching,
   ],
 });
