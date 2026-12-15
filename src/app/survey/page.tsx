@@ -2,6 +2,7 @@ import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import Image from 'next/image';
+import type { ReactNode } from 'react';
 import Link from 'next/link';
 import SurveyExplorer, { type SurveyBuilding } from './SurveyExplorer';
 import { ArrowDown, CalendarDays, CheckCircle2, FileText, LockKeyhole, ShieldCheck } from 'lucide-react';
@@ -67,7 +68,7 @@ const phases = [
   { name: 'Maintain & plan ahead', period: 'Years 6–10', field: 'long', colour: 'bg-emerald-500', description: 'Longer-term replacement allowances, inspections and preventative maintenance. Some future replacement projects remain uncosted.' },
 ] as const;
 
-function Card({ children, className = '' }: { children: React.ReactNode; className?: string }) {
+function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
   return <section className={'rounded-3xl border border-slate-200 bg-white/90 p-5 shadow-sm dark:border-white/10 dark:bg-slate-900/75 sm:p-7 ' + className}>{children}</section>;
 }
 
@@ -118,8 +119,9 @@ export default async function SurveyPage({ searchParams }: { searchParams: Promi
 
   const phasesData = data.phaseTotals;
   const displayedTotal = typeof data.total === 'number' && Number.isFinite(data.total) ? data.total : undefined;
-  const hasBudget = phasesData && ['short', 'medium', 'long'].every(k => typeof phasesData[k as keyof typeof phasesData] === 'number');
-  const all = hasBudget ? phasesData.short + phasesData.medium + phasesData.long : 0;
+  const hasBudget = Boolean(phasesData && ['short', 'medium', 'long'].every(k => typeof phasesData[k as keyof typeof phasesData] === 'number'));
+  const amounts = phasesData ?? { short: 0, medium: 0, long: 0 };
+  const all = amounts.short + amounts.medium + amounts.long;
 
   return <main className="mx-auto max-w-6xl space-y-9 px-4 pb-20 pt-6 text-slate-900 dark:text-slate-100 sm:px-8 sm:pt-10">
     <header className="relative isolate overflow-hidden rounded-[2rem] bg-slate-950 p-7 text-white sm:p-12">
@@ -151,7 +153,7 @@ export default async function SurveyPage({ searchParams }: { searchParams: Promi
       <h2 className="mt-3 text-2xl font-semibold sm:text-3xl">A ten-year view</h2>
       <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600 dark:text-slate-300">The periods below are surveyors’ suggested planning horizons. They are not agreed construction dates or a schedule of approved projects.</p>
       {hasBudget && <div className="mt-6 flex h-3 overflow-hidden rounded-full">
-        {phases.map(p => <div key={p.field} className={p.colour} style={{width: (phasesData[p.field] / all * 100) + '%'}} />)}
+        {phases.map(p => <div key={p.field} className={p.colour} style={{width: ((all > 0 ? amounts[p.field] / all * 100 : 0)) + '%'}} />)}
       </div>}
       <div className="mt-6 grid gap-4 md:grid-cols-3">
         {phases.map(p => <div key={p.field} className="rounded-2xl bg-slate-50 p-5 dark:bg-white/5">
@@ -159,7 +161,7 @@ export default async function SurveyPage({ searchParams }: { searchParams: Promi
           <p className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-300">{p.period}</p>
           <h3 className="mt-2 text-lg font-semibold">{p.name}</h3>
           <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">{p.description}</p>
-          {hasBudget && <p className="mt-4 text-xl font-semibold tabular-nums">{fmt(phasesData[p.field])}</p>}
+          {hasBudget && <p className="mt-4 text-xl font-semibold tabular-nums">{fmt(amounts[p.field])}</p>}
         </div>)}
       </div>
       {!hasBudget && <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">The detailed financial breakdown will appear after the private survey dataset has been configured.</p>}
