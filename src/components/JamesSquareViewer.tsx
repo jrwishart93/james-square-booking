@@ -22,6 +22,7 @@ export default function JamesSquareViewer({survey=false}:{survey?:boolean}) {
   const camera=useRef<{orbit:string;target:string}|null>(null);
   const reduced=useReducedMotion();
   const source=modelLighting(night).src;
+  useEffect(()=>{setLoaded(false);setFailed(false);},[source]);
   useEffect(()=>{
     if(!expanded)return;
     const previous=document.body.style.overflow;
