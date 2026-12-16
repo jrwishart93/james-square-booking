@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import Script from 'next/script';
+import { LightingControls, useNight, modelLighting, type Lighting } from '@/components/JamesSquareLighting';
 import { createElement, type ElementType } from 'react';
 import {
   motion,
@@ -745,6 +746,8 @@ function NewToJamesSquare({ reduceMotion }: { reduceMotion: boolean }) {
  *  Page
  *  ------------------------------------------------ */
 function HomeModel() {
+  const [lighting,setLighting]=useState<Lighting>('auto');
+  const night=useNight(lighting);
   const [active, setActive] = useState(false);
   const [available, setAvailable] = useState(false);
   const [ready, setReady] = useState(false);
@@ -766,14 +769,15 @@ function HomeModel() {
         <p className="text-xs font-semibold uppercase tracking-widest text-neutral-500 dark:text-neutral-400">Interactive experience</p>
         <h2 id="home-model-title" className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Explore James Square in 3D</h2>
         <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-300">Discover the buildings and courtyard from a different perspective.</p>
+        <LightingControls mode={lighting} onChange={setLighting} auto />
         <div ref={frame} className="relative mt-5 aspect-[4/3] min-h-[300px] overflow-hidden rounded-2xl bg-slate-200 sm:aspect-[16/9]">
           {active && !failed ? <>
             <Script src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js" type="module" strategy="afterInteractive" onReady={() => setReady(true)} onError={() => setFailed(true)} />
             {ready ? createElement('model-viewer' as ElementType, {
-              key: reset, src: '/models/james_square_model.glb', alt: 'Interactive exterior model of James Square',
+              key: reset, ...modelLighting(night), alt: 'Interactive exterior model of James Square',
               'camera-controls': '', 'touch-action': 'pan-y', 'camera-orbit': '25deg 58deg auto',
               'auto-rotate': spin && !reduce ? '' : undefined, 'rotation-per-second': '4deg',
-              'shadow-intensity': '0.6', style: {width:'100%',height:'100%',display:'block'},
+              style: {width:'100%',height:'100%',display:'block',background:night?'linear-gradient(#02060f,#1a2c47)':'linear-gradient(#7fbaf0,#e4f1f8)'},
               ref: (node: HTMLElement | null) => { if (node) node.addEventListener('error', () => setFailed(true), {once:true}); }
             }) : <p role="status" className="p-6 text-slate-800">Loading 3D viewer…</p>}
             <div className="absolute bottom-3 left-3 right-3 flex flex-wrap gap-2">
