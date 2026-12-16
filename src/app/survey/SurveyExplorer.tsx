@@ -76,9 +76,9 @@ export default function SurveyExplorer({ buildings }: { buildings: SurveyBuildin
         </div>
 
         {view === '3d' && <LightingControls mode={lighting} onChange={setLighting} />}
-        <div ref={canvas} className="relative mt-5 aspect-[4/3] min-h-[310px] w-full overflow-hidden rounded-2xl bg-gradient-to-b from-[#cbdce6] to-[#edf2f4] sm:aspect-[16/9]">
+        <div ref={canvas} className="relative mt-3 w-full overflow-hidden rounded-2xl bg-gradient-to-b from-[#cbdce6] to-[#edf2f4] [&:fullscreen]:h-screen [&:fullscreen]:w-screen">
           {view === 'aerial' ? (
-            <Image src="/images/buildingimages/Day-drone-js.png" alt="Aerial photograph of James Square, Edinburgh" fill className="object-cover" sizes="(min-width: 1024px) 1000px, 100vw" priority />
+            <div className="relative aspect-[4/3] sm:aspect-video"><Image src="/images/buildingimages/Day-drone-js.png" alt="Aerial photograph of James Square, Edinburgh" fill className="object-cover" sizes="(min-width: 1024px) 1000px, 100vw" priority /></div>
           ) : modelUrl ? (
             <>
               {createElement('model-viewer' as ElementType, {
@@ -96,16 +96,17 @@ export default function SurveyExplorer({ buildings }: { buildings: SurveyBuildin
                 'auto-rotate': autoSpin && !reducedMotion ? '' : undefined,
                 'rotation-per-second': '4deg',
                 'interaction-prompt': 'auto',
-                style: { width: '100%', height: '100%', display: 'block', background: night ? 'linear-gradient(#02060f,#1a2c47)' : 'linear-gradient(#7fbaf0,#e4f1f8)' },
+                className: 'w-full h-[clamp(340px,56svh,560px)] sm:h-auto sm:aspect-video',
+                style: { width: '100%', display: 'block', background: night ? 'linear-gradient(#02060f,#1a2c47)' : 'linear-gradient(#7fbaf0,#e4f1f8)' },
               })}
-              <div className="absolute bottom-3 left-3 right-3 flex flex-wrap gap-2 sm:right-auto">
-                <button type="button" onClick={() => setAutoSpin((value) => !value)} className="rounded-full bg-slate-950/80 px-4 py-2 text-xs font-semibold text-white backdrop-blur">{autoSpin ? 'Pause rotation' : 'Rotate model'}</button>
-                <button type="button" onClick={() => setViewerKey((value) => value + 1)} className="inline-flex items-center gap-1 rounded-full bg-slate-950/80 px-4 py-2 text-xs font-semibold text-white backdrop-blur"><RotateCcw size={14} /> Reset view</button>
-                <button type="button" onClick={() => { if (canvas.current?.requestFullscreen) void canvas.current.requestFullscreen(); }} className="inline-flex items-center gap-1 rounded-full bg-slate-950/80 px-4 py-2 text-xs font-semibold text-white backdrop-blur"><Expand size={14} /> Full screen</button>
+              <div className="grid grid-cols-2 gap-2 bg-slate-100 p-2 dark:bg-slate-900 sm:flex sm:flex-wrap">
+                <button type="button" onClick={() => setAutoSpin((value) => !value)} className="min-h-11 justify-center rounded-xl bg-slate-950/80 px-3 py-2 text-sm font-semibold text-white backdrop-blur">{autoSpin ? 'Pause rotation' : 'Rotate model'}</button>
+                <button type="button" onClick={() => setViewerKey((value) => value + 1)} className="inline-flex items-center gap-1 min-h-11 justify-center rounded-xl bg-slate-950/80 px-3 py-2 text-sm font-semibold text-white backdrop-blur"><RotateCcw size={14} /> Reset view</button>
+                <button type="button" onClick={() => { if (canvas.current?.requestFullscreen) void canvas.current.requestFullscreen(); }} className="inline-flex items-center gap-1 min-h-11 justify-center rounded-xl bg-slate-950/80 px-3 py-2 text-sm font-semibold text-white backdrop-blur"><Expand size={14} /> Full screen</button>
               </div>
             </>
           ) : (
-            <div className="flex h-full flex-col items-center justify-center gap-3 px-5 text-center text-slate-800">
+            <div className="flex min-h-[340px] flex-col items-center justify-center gap-3 px-5 text-center text-slate-800">
               <Box size={44} className="text-slate-500" strokeWidth={1.25} />
               <h3 className="text-xl font-semibold">3D viewer is ready</h3>
               <p className="max-w-md text-sm">The James Square GLB file is not yet hosted on the website. The aerial view remains available while the model is uploaded.</p>
