@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, createElement, type ElementType } from 'react';
 import Image from 'next/image';
 import Script from 'next/script';
+import { LightingControls, useNight, modelLighting, type Lighting } from '@/components/JamesSquareLighting';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Box, Camera, Expand, Eye, Info, RotateCcw, Upload, ZoomIn } from 'lucide-react';
 
@@ -24,6 +25,8 @@ const euro = (n: number) => new Intl.NumberFormat('en-GB', { style: 'currency', 
 const entranceClass = 'rounded-2xl border border-slate-200 bg-white/90 shadow-sm dark:border-white/10 dark:bg-slate-900/75';
 
 export default function SurveyExplorer({ buildings }: { buildings: SurveyBuilding[] }) {
+  const [lighting,setLighting]=useState<Lighting>('day');
+  const night=useNight(lighting);
   const [view, setView] = useState<'aerial' | '3d'>('aerial');
   const [selected, setSelected] = useState('51');
   const [modelReady, setModelReady] = useState(false);
@@ -33,7 +36,7 @@ export default function SurveyExplorer({ buildings }: { buildings: SurveyBuildin
   const canvas = useRef<HTMLDivElement | null>(null);
   const reducedMotion = useReducedMotion();
   const selectedBuilding = buildings.find((entry) => entry.name.includes(selected) || (selected === '57–59' && entry.name.includes('57'))) ?? null;
-  const modelUrl = localModel || (modelReady ? '/models/james_square_model.glb' : null);
+  const modelUrl = localModel || (modelReady ? modelLighting(night).src : null);
 
   useEffect(() => {
     let mounted = true;
@@ -72,6 +75,7 @@ export default function SurveyExplorer({ buildings }: { buildings: SurveyBuildin
           </div>
         </div>
 
+        {view === '3d' && <LightingControls mode={lighting} onChange={setLighting} />}
         <div ref={canvas} className="relative mt-5 aspect-[4/3] min-h-[310px] w-full overflow-hidden rounded-2xl bg-gradient-to-b from-[#cbdce6] to-[#edf2f4] sm:aspect-[16/9]">
           {view === 'aerial' ? (
             <Image src="/images/buildingimages/Day-drone-js.png" alt="Aerial photograph of James Square, Edinburgh" fill className="object-cover" sizes="(min-width: 1024px) 1000px, 100vw" priority />
@@ -79,6 +83,7 @@ export default function SurveyExplorer({ buildings }: { buildings: SurveyBuildin
             <>
               {createElement('model-viewer' as ElementType, {
                 key: viewerKey,
+                ...modelLighting(night),
                 src: modelUrl,
                 alt: 'Interactive Blender model of James Square, Caledonian Crescent, Edinburgh',
                 'camera-controls': '',
@@ -88,12 +93,10 @@ export default function SurveyExplorer({ buildings }: { buildings: SurveyBuildin
                 'max-camera-orbit': 'auto 85deg auto',
                 'min-camera-orbit': 'auto auto 15m',
                 'field-of-view': '35deg',
-                'shadow-intensity': '0.6',
-                exposure: '1.0',
                 'auto-rotate': autoSpin && !reducedMotion ? '' : undefined,
                 'rotation-per-second': '4deg',
                 'interaction-prompt': 'auto',
-                style: { width: '100%', height: '100%', display: 'block' },
+                style: { width: '100%', height: '100%', display: 'block', background: night ? 'linear-gradient(#02060f,#1a2c47)' : 'linear-gradient(#7fbaf0,#e4f1f8)' },
               })}
               <div className="absolute bottom-3 left-3 right-3 flex flex-wrap gap-2 sm:right-auto">
                 <button type="button" onClick={() => setAutoSpin((value) => !value)} className="rounded-full bg-slate-950/80 px-4 py-2 text-xs font-semibold text-white backdrop-blur">{autoSpin ? 'Pause rotation' : 'Rotate model'}</button>
