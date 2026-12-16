@@ -2,9 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import Script from 'next/script';
-import { LightingControls, useNight, modelLighting, type Lighting } from '@/components/JamesSquareLighting';
-import { createElement, type ElementType } from 'react';
+import JamesSquareViewer from '@/components/JamesSquareViewer';
 import {
   motion,
   AnimatePresence,
@@ -746,58 +744,13 @@ function NewToJamesSquare({ reduceMotion }: { reduceMotion: boolean }) {
  *  Page
  *  ------------------------------------------------ */
 function HomeModel() {
-  const [lighting,setLighting]=useState<Lighting>('auto');
-  const night=useNight(lighting);
-  const [active, setActive] = useState(false);
-  const [available, setAvailable] = useState(false);
-  const [ready, setReady] = useState(false);
-  const [failed, setFailed] = useState(false);
-  const [reset, setReset] = useState(0);
-  const [spin, setSpin] = useState(true);
-  const frame = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-  useEffect(() => {
-    let live = true;
-    fetch('/models/james_square_model.glb', { method: 'HEAD', cache: 'no-store' })
-      .then(r => { if (live) setAvailable(r.ok && !r.headers.get('content-type')?.includes('text/html')); })
-      .catch(() => {});
-    return () => { live = false; };
-  }, []);
-  return (
-    <section className="mx-auto mt-8 max-w-6xl sm:mt-12" aria-labelledby="home-model-title">
-      <div className={glass + ' overflow-hidden p-4 sm:p-6'}>
-        <p className="text-xs font-semibold uppercase tracking-widest text-neutral-500 dark:text-neutral-400">Interactive experience</p>
-        <h2 id="home-model-title" className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Explore James Square in 3D</h2>
-        <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-300">Discover the buildings and courtyard from a different perspective.</p>
-        <LightingControls mode={lighting} onChange={setLighting} auto />
-        <div ref={frame} className="relative mt-3 overflow-hidden rounded-2xl bg-slate-200 [&:fullscreen]:h-screen [&:fullscreen]:w-screen">
-          {active && !failed ? <>
-            <Script src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js" type="module" strategy="afterInteractive" onReady={() => setReady(true)} onError={() => setFailed(true)} />
-            {ready ? createElement('model-viewer' as ElementType, {
-              key: reset, ...modelLighting(night), alt: 'Interactive exterior model of James Square',
-              'camera-controls': '', 'touch-action': 'pan-y', 'camera-orbit': '25deg 58deg auto',
-              'auto-rotate': spin && !reduce ? '' : undefined, 'rotation-per-second': '4deg',
-              className: 'w-full h-[clamp(340px,56svh,560px)] sm:h-auto sm:aspect-video',
-              style: {width:'100%',display:'block',background:night?'linear-gradient(#02060f,#1a2c47)':'linear-gradient(#7fbaf0,#e4f1f8)'},
-              ref: (node: HTMLElement | null) => { if (node) node.addEventListener('error', () => setFailed(true), {once:true}); }
-            }) : <p role="status" className="p-6 text-slate-800">Loading 3D viewer…</p>}
-            <div className="grid grid-cols-2 gap-2 bg-slate-100 p-2 dark:bg-slate-900 sm:flex sm:flex-wrap">
-              <button onClick={() => setActive(false)} className="min-h-11 rounded-xl bg-slate-950/85 px-3 py-2 text-sm font-semibold text-white">Aerial view</button>
-              <button onClick={() => setSpin(v => !v)} className="min-h-11 rounded-xl bg-slate-950/85 px-3 py-2 text-sm font-semibold text-white">{spin ? 'Pause rotation' : 'Rotate'}</button>
-              <button onClick={() => setReset(v => v + 1)} className="min-h-11 rounded-xl bg-slate-950/85 px-3 py-2 text-sm font-semibold text-white">Reset view</button>
-              <button onClick={() => { if (frame.current?.requestFullscreen) void frame.current.requestFullscreen().catch(() => {}); }} className="min-h-11 rounded-xl bg-slate-950/85 px-3 py-2 text-sm font-semibold text-white">Full screen</button>
-            </div>
-          </> : <>
-            <div className="relative aspect-[4/3] sm:aspect-video"><Image src="/images/buildingimages/Day-drone-js.png" alt="Aerial photograph of James Square" fill sizes="(min-width: 1152px) 1100px, 100vw" className="object-cover" /></div>
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-slate-950/40 p-5 text-center text-white">
-              {available ? <button onClick={() => {setFailed(false);setActive(true);}} className="rounded-full bg-white px-6 py-3 text-sm font-bold text-slate-950">{failed ? 'Retry 3D viewer' : 'Explore in 3D'}</button> : <span className="rounded-full bg-slate-950/70 px-5 py-3 text-sm font-semibold">3D model coming soon</span>}
-            </div>
-          </>}
-        </div>
-        <p className="mt-3 text-xs text-neutral-500 dark:text-neutral-400">Drag to rotate and pinch or scroll to zoom in 3D. Architectural visualisation, not a measured survey.</p>
-      </div>
-    </section>
-  );
+  return <section className="mx-auto mt-8 max-w-6xl sm:mt-12" aria-labelledby="home-model-title">
+    <div className="mb-4 px-1 sm:mb-5">
+      <h2 id="home-model-title" className="text-2xl font-semibold tracking-tight sm:text-3xl">James Square in 3D</h2>
+      <p className="mt-1 text-sm text-neutral-500 dark:text-neutral-400">Explore our buildings, day and night.</p>
+    </div>
+    <JamesSquareViewer />
+  </section>;
 }
 
 export default function HomePageClient() {
