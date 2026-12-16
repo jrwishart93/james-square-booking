@@ -7,13 +7,43 @@
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 <style>
   body{margin:0;font-family:system-ui,sans-serif;background:#eef1f3}
-  model-viewer{width:100%;height:80vh;min-height:420px;background:linear-gradient(#c9d6e0,#eef1f3)}
+  model-viewer{width:100%;height:80vh;min-height:420px;
+    background-color:#7fbaf0;
+    background-image:
+      radial-gradient(circle at 84% 14%, #fffdf2 0 26px, rgba(255,244,196,.9) 31px, rgba(255,232,160,.35) 72px, rgba(255,225,150,0) 170px),
+      radial-gradient(ellipse 150px 34px at 18% 20%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
+      radial-gradient(ellipse 110px 28px at 25% 15%, rgba(255,255,255,.85), rgba(255,255,255,0) 72%),
+      radial-gradient(ellipse 190px 38px at 55% 10%, rgba(255,255,255,.8), rgba(255,255,255,0) 72%),
+      radial-gradient(ellipse 120px 26px at 62% 16%, rgba(255,255,255,.7), rgba(255,255,255,0) 72%),
+      linear-gradient(#2f7fd6 0%, #5ea4ea 38%, #a9d2f3 70%, #e4f1f8 100%);
+    transition:background-color .4s}
+  model-viewer.night{
+    background-color:#050b18;
+    background-image:
+      radial-gradient(circle at calc(80% - 7px) calc(18% - 6px), rgba(160,155,140,.55) 0 5px, rgba(0,0,0,0) 6px),
+      radial-gradient(circle at calc(80% + 8px) calc(18% + 5px), rgba(160,155,140,.45) 0 4px, rgba(0,0,0,0) 5px),
+      radial-gradient(circle at calc(80% + 2px) calc(18% - 11px), rgba(160,155,140,.4) 0 3px, rgba(0,0,0,0) 4px),
+      radial-gradient(circle at 80% 18%, #fbf6e3 0 22px, rgba(245,240,215,.4) 25px, rgba(200,210,255,.12) 60px, rgba(0,0,0,0) 120px),
+      radial-gradient(1.2px 1.2px at 23px 31px, #fff, rgba(255,255,255,0)),
+      radial-gradient(1px 1px at 97px 140px, #fff, rgba(255,255,255,0)),
+      radial-gradient(1.4px 1.4px at 161px 63px, #ffe9c4, rgba(255,255,255,0)),
+      radial-gradient(1px 1px at 61px 189px, #cfe0ff, rgba(255,255,255,0)),
+      radial-gradient(1.6px 1.6px at 133px 17px, #fff, rgba(255,255,255,0)),
+      radial-gradient(1px 1px at 203px 111px, #fff, rgba(255,255,255,0)),
+      linear-gradient(#02060f 0%, #071427 45%, #0e2240 80%, #1a2c47 100%);
+    background-size:auto,auto,auto,auto,220px 220px,180px 200px,240px 160px,200px 230px,260px 210px,230px 250px,auto;
+    background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,repeat,repeat,repeat,repeat,repeat,repeat,no-repeat}
   p{max-width:60ch;margin:12px 16px;color:#4a535c}
+  .bar{display:flex;gap:8px;padding:12px 16px}
+  .bar button{font:inherit;font-size:15px;padding:8px 18px;border-radius:999px;border:1px solid #9aa7b2;background:#fff;color:#1d2731;cursor:pointer;min-height:40px}
+  .bar button[aria-pressed="true"]{background:#1d2731;color:#fff;border-color:#1d2731}
+
 </style>
 </head>
 <body>
-<!-- Put james_square_model.glb in the same folder as this page (or change src to its full URL). -->
-<model-viewer
+<!-- Put james_square_model.glb, james_square_model_night.glb and night_env.hdr in the same folder as this page. -->
+<div class="bar" role="group" aria-label="Lighting"><button type="button" id="dayBtn" aria-pressed="true">Day</button><button type="button" id="nightBtn" aria-pressed="false">Night</button></div>
+<model-viewer id="mv"
   src="james_square_model.glb"
   alt="3D model of James Square, Caledonian Crescent, Edinburgh"
   camera-controls
@@ -28,5 +58,21 @@
   interaction-prompt="auto">
 </model-viewer>
 <p>Drag to rotate, pinch or scroll to zoom, two fingers to pan.</p>
+<script>
+const mv=document.getElementById('mv'),day=document.getElementById('dayBtn'),night=document.getElementById('nightBtn');
+function setMode(n){
+  const cam=mv.getCameraOrbit?mv.getCameraOrbit().toString():null, tgt=mv.getCameraTarget?mv.getCameraTarget().toString():null;
+  mv.src=n?'james_square_model_night.glb':'james_square_model.glb';
+  mv.exposure=n?0.9:1.0;
+  if(n) mv.environmentImage='night_env.hdr'; else mv.removeAttribute('environment-image');
+  mv.shadowIntensity=n?0:0.6;
+  mv.classList.toggle('night',n);
+  day.setAttribute('aria-pressed',!n); night.setAttribute('aria-pressed',n);
+  if(cam){mv.addEventListener('load',()=>{mv.cameraOrbit=cam;mv.cameraTarget=tgt;mv.jumpCameraToGoal();},{once:true});}
+}
+day.addEventListener('click',()=>setMode(false));
+night.addEventListener('click',()=>setMode(true));
+if(location.hash==='#night') setMode(true);
+</script>
 </body>
 </html>
