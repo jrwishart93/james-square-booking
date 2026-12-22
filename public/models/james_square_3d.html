@@ -7,7 +7,7 @@
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 <style>
   body{margin:0;font-family:system-ui,sans-serif;background:#eef1f3}
-  model-viewer{width:100%;height:80vh;min-height:420px;
+  model-viewer{width:100%;height:calc(100vh - 132px);min-height:240px;
     background-color:#7fbaf0;
     background-image:
       radial-gradient(circle at 84% 14%, #fffdf2 0 26px, rgba(255,244,196,.9) 31px, rgba(255,232,160,.35) 72px, rgba(255,225,150,0) 170px),
@@ -44,7 +44,7 @@
 <!-- Put james_square_model.glb, james_square_model_night.glb and night_env.hdr in the same folder as this page. -->
 <div class="bar" role="group" aria-label="Lighting"><button type="button" id="dayBtn" aria-pressed="true">Day</button><button type="button" id="nightBtn" aria-pressed="false">Night</button></div>
 <model-viewer id="mv"
-  src="james_square_model.glb"
+  src="james_square_model.glb?v=66fe7300"
   alt="3D model of James Square, Caledonian Crescent, Edinburgh"
   camera-controls
   touch-action="pan-y"
@@ -61,15 +61,16 @@
 <script>
 const mv=document.getElementById('mv'),day=document.getElementById('dayBtn'),night=document.getElementById('nightBtn');
 function setMode(n){
-  const cam=mv.getCameraOrbit?mv.getCameraOrbit().toString():null, tgt=mv.getCameraTarget?mv.getCameraTarget().toString():null;
-  mv.src=n?'james_square_model_night.glb':'james_square_model.glb';
+  const cam=mv.loaded && mv.getCameraOrbit?mv.getCameraOrbit().toString():null, tgt=mv.loaded && mv.getCameraTarget?mv.getCameraTarget().toString():null;
+  mv.src=n?'james_square_model_night.glb?v=66fe7300':'james_square_model.glb?v=66fe7300';
   mv.exposure=n?0.9:1.0;
-  if(n) mv.environmentImage='night_env.hdr'; else mv.removeAttribute('environment-image');
+  if(n) mv.environmentImage='night_env.hdr?v=66fe7300'; else mv.removeAttribute('environment-image');
   mv.shadowIntensity=n?0:0.6;
   mv.classList.toggle('night',n);
   day.setAttribute('aria-pressed',!n); night.setAttribute('aria-pressed',n);
   if(cam){mv.addEventListener('load',()=>{mv.cameraOrbit=cam;mv.cameraTarget=tgt;mv.jumpCameraToGoal();},{once:true});}
 }
+mv.addEventListener('error',()=>{document.querySelector('p').textContent='Unable to load the model. Refresh the page to try again.';});
 day.addEventListener('click',()=>setMode(false));
 night.addEventListener('click',()=>setMode(true));
 if(location.hash==='#night') setMode(true);
