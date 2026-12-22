@@ -95,6 +95,11 @@ const nextConfig: NextConfig = {
         headers: securityHeaders,
       },
       {
+        // Enforced frame-ancestors takes precedence over SAMEORIGIN on this public viewer only.
+        source: "/models/james_square_3d.html",
+        headers: [{ key: "Content-Security-Policy", value: "frame-ancestors 'self' https://stay.james-square.com" }],
+      },
+      {
         // Building surveys, AGM minutes and factor reports. These are owner
         // material rather than public documents, so at minimum keep them out of
         // search indexes. Note this is discouragement, not access control — the
