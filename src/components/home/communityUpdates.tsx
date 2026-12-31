@@ -415,129 +415,65 @@ function DetailHeading({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function PoolSafetyUpdateCard({ className, anchor, compact = false }: CardProps) {
-  const n = notice('pool-safety-review');
+export function PoolSafetyUpdateCard({ className = '', anchor = true }: CardProps) {
   return (
-    <AnnouncementCard notice={n} icon={Waves} className={className} anchor={anchor}>
-      <p>
-        In October 2026, Myreside Management issued an important update following an independent
-        swimming pool safety review by the Royal Life Saving Society (RLSS UK).
-      </p>
-      {compact ? null : (
-        <p>
-          The review identified significant safety concerns with the existing pool design,
-          particularly the steeply sloping sides and deep end.
-        </p>
-      )}
-      <p>
-        The pool will remain closed and is to be drained while repairs and further assessments take
-        place. At this stage, the process of assessing and completing the necessary works is expected
-        to take at least 12 months, potentially longer.
-      </p>
-      <p className="rounded-xl border border-rose-500/20 bg-rose-500/5 px-3.5 py-2.5 font-semibold text-neutral-900 dark:text-neutral-100">
-        Owners are encouraged to check their emails from Myreside Management for the full update.
-      </p>
-
-      <Disclosure
-        label={compact ? 'More information' : 'Read More About the Swimming Pool Update'}
-        openLabel="Show less"
-      >
-        <div className="space-y-5 border-t border-black/5 pt-4 dark:border-white/10">
-          <section className="space-y-2">
-            <DetailHeading>What did the safety review identify?</DetailHeading>
-            <p>
-              The RLSS UK safety review examined the pool environment, access, emergency
-              arrangements, rescue equipment, signage and management procedures.
-            </p>
-            <p>
-              Its principal concern was the existing pool design, which features steeply sloping sides
-              leading to a deep end of approximately 1.7 metres. This presents an increased risk of
-              drowning or near-drowning, particularly where a person in difficulty may struggle to
-              reach the edge.
-            </p>
-            <p>RLSS UK does not recommend reopening until suitable measures are implemented.</p>
-            <p>
-              One possible solution is to reduce the water depth to below 1.35 metres, with 1.2
-              metres recommended. Alternative measures may also need consideration. No scheme has
-              been approved.
-            </p>
-          </section>
-
-          <section className="space-y-2">
-            <DetailHeading>What happens to the pool now?</DetailHeading>
-            <p>Myreside decided to drain the pool.</p>
-            <p>
-              This will allow previously identified ceiling, cornice and other repairs to be carried
-              out safely while reducing the ongoing costs of maintaining water quality and operating
-              the pool plant.
-            </p>
-            <p>
-              The pool will remain drained while the necessary repairs and further assessments are
-              undertaken.
-            </p>
-          </section>
-
-          <section className="space-y-2">
-            <DetailHeading>What other safety measures are required?</DetailHeading>
-            <p>The review identified additional matters requiring attention, including:</p>
-            <ul className="list-disc space-y-1 pl-5 marker:text-neutral-400">
-              <li>Formal pool risk assessments and safety operating procedures.</li>
-              <li>Emergency and first-aid arrangements.</li>
-              <li>Updated signage and pool rules.</li>
-              <li>Access and booking arrangements.</li>
-              <li>Pool inlet and outlet safety checks.</li>
-              <li>Electrical, fire and plant-room safety.</li>
-              <li>Emergency and contamination procedures.</li>
-            </ul>
-            <p>
-              RLSS UK also recommended independent legal and insurance advice about the implications
-              of short-term and Airbnb-type lets for pool classification, supervision and management
-              requirements.
-            </p>
-          </section>
-
-          <section className="space-y-2">
-            <DetailHeading>What are the next steps?</DetailHeading>
-            <p>Myreside will coordinate:</p>
-            <ol className="list-decimal space-y-1 pl-5 marker:font-semibold marker:text-neutral-500">
-              <li>Specialist advice and cost estimates for possible changes to the pool depth and design.</li>
-              <li>Independent legal and insurance advice.</li>
-              <li>Identification and costing of other required safety measures.</li>
-              <li>Estimates of the scope, costs and timescales of the necessary work.</li>
-              <li>Owner engagement and any approvals required before major works proceed.</li>
-            </ol>
-            <p>
-              An Extraordinary General Meeting or another appropriate approval process may be
-              necessary, depending on the proposals.
-            </p>
-          </section>
-
-          <section className="space-y-2">
-            <DetailHeading>When might the pool reopen?</DetailHeading>
-            <p>
-              Myreside has advised that the process is likely to take at least 12 months and may take
-              longer. There is currently no confirmed reopening date.
-            </p>
-            <p>
-              No final decision has been made regarding the future of the swimming pool. The next
-              stage involves obtaining professional advice, identifying options and establishing costs
-              so that owners can make informed decisions.
-            </p>
-          </section>
-
-          <div className="space-y-1.5 rounded-xl border border-black/5 bg-white/55 p-4 dark:border-white/10 dark:bg-white/5">
-            <p className="font-semibold text-neutral-900 dark:text-neutral-100">
-              Please check your emails from Myreside Management for the full October 2026 swimming
-              pool update.
-            </p>
-            <p className="text-xs text-neutral-600 dark:text-neutral-400">
-              This summary is provided for convenience and does not replace the original
-              correspondence from Myreside Management.
-            </p>
-          </div>
+    <article id={anchor ? 'pool-safety-review' : undefined} aria-labelledby="january-update-title" className={`scroll-mt-24 overflow-hidden rounded-2xl border border-sky-900/15 bg-white/80 shadow-[0_18px_60px_rgba(15,23,42,0.08)] dark:border-white/15 dark:bg-neutral-900/90 ${className}`}>
+      <header className="border-b border-neutral-200/80 px-5 py-6 dark:border-white/10 sm:px-8 sm:py-7">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-neutral-600 dark:text-neutral-300">
+          <span className="font-semibold text-sky-800 dark:text-sky-300">Committee update</span>
+          <time dateTime="2027-01-01">1 January 2027</time>
         </div>
-      </Disclosure>
-    </AnnouncementCard>
+        <h2 id="january-update-title" className="mt-3 text-3xl font-bold leading-tight tracking-tight text-neutral-950 dark:text-white sm:text-4xl">The latest at James Square</h2>
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-neutral-600 dark:text-neutral-300 sm:text-base">Pool repairs, building surveys and communal funds. Here is the position following December’s committee correspondence.</p>
+      </header>
+      <div className="grid lg:grid-cols-2">
+        <section className="border-b border-neutral-200/80 dark:border-white/10 lg:border-b-0 lg:border-r" aria-labelledby="pool-repair-heading">
+          <div className="relative h-40 overflow-hidden sm:h-48">
+            <Image src="/images/home-photos/02-poolatnight.png" alt="The James Square swimming pool, currently closed" fill sizes="(min-width: 1024px) 576px, 100vw" className="object-cover" />
+          </div>
+          <div className="p-5 sm:p-8">
+            <div className="flex items-center gap-2 text-sm font-semibold text-sky-800 dark:text-sky-300"><Waves className="h-5 w-5" aria-hidden="true" /> Swimming pool</div>
+            <h3 id="pool-repair-heading" className="mt-3 text-2xl font-semibold tracking-tight text-neutral-950 dark:text-white">Dehumidifier repair approved, subject to confirmation</h3>
+            <p className="mt-4 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">The committee has agreed the £1,100 Calorex repair by majority, subject to the contractor confirming VAT, that there is no overlap with the earlier £700 call-out, and his next available dates.</p>
+            <p className="mt-3 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">Myreside has been asked to arrange the earliest appointment once those points are confirmed. A booked repair date has not yet been confirmed in the correspondence reviewed.</p>
+            <div className="mt-5 rounded-xl border border-sky-800/15 bg-sky-50 p-4 text-sm dark:border-sky-300/20 dark:bg-sky-950/30">
+              <p className="font-semibold text-neutral-950 dark:text-white">Pool, gym and sauna remain closed.</p>
+              <p className="mt-1 leading-relaxed text-neutral-700 dark:text-neutral-300">There is no confirmed reopening date. Myreside has been asked to clarify the legal, insurance and regulatory requirements separately from recommendations, so essential works and later improvements can be considered in order.</p>
+            </div>
+            <details className="mt-5 text-sm">
+              <summary className="cursor-pointer rounded-lg py-3 font-semibold text-sky-800 focus-visible:outline focus-visible:outline-2 dark:text-sky-300">Background to the closure</summary>
+              <div className="mt-2 space-y-3 leading-relaxed text-neutral-700 dark:text-neutral-300">
+                <p>The October 2026 RLSS UK review identified safety concerns, including the pool’s sloping sides and depth. Repairs and professional advice are still needed before reopening can be considered.</p>
+                <p>The October update gave an indicative timescale of at least 12 months, potentially longer. That was an earlier estimate, rather than a confirmed reopening timetable. The December correspondence does not establish a replacement date or approval to reopen.</p>
+                <p>No final scheme to alter the pool depth has been approved. The architect previously approached for the feasibility study advised in December that they did not have capacity to take it on.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+        <div className="divide-y divide-neutral-200/80 dark:divide-white/10">
+          <section className="p-5 sm:p-7" aria-labelledby="drainage-heading">
+            <h3 id="drainage-heading" className="text-xl font-semibold tracking-tight text-neutral-950 dark:text-white">Pool drainage</h3>
+            <p className="mt-3 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">Scottish Water has advised that a formal Trade Effluent Consent is not required for this residential pool. Drainage still needs coordination with them so local sewer capacity can be checked and an authorisation letter issued.</p>
+            <p className="mt-3 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">Myreside has supplied provisional discharge information and advised that four to six weeks’ notice is needed before emptying. A drainage start date has not been confirmed.</p>
+          </section>
+          <section className="p-5 sm:p-7" aria-labelledby="survey-update-heading">
+            <h3 id="survey-update-heading" className="text-xl font-semibold tracking-tight text-neutral-950 dark:text-white">Building surveys and the survey contribution</h3>
+            <p className="mt-3 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">Roof and elevation reports are available on the Myreside portal. Their figures are indicative budget estimates, rather than an agreed programme of repairs or a bill for those works.</p>
+            <div className="mt-4 rounded-xl border border-sky-800/15 bg-sky-50 p-4 dark:border-sky-300/20 dark:bg-sky-950/30">
+              <p className="text-sm font-semibold text-neutral-950 dark:text-white">Approximately £40 per property towards the survey itself</p>
+              <p className="mt-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">Myreside’s December correspondence requested payment by <time dateTime="2027-01-07">7 January 2027</time>. Half of the £8,232 survey cost is being met by the sinking fund. Check your individual notice for the exact amount and payment details.</p>
+            </div>
+            <Link href="/owners" className={`mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-sky-800 underline-offset-4 hover:underline dark:text-sky-300 ${focusRing}`}>Owners’ information <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+          </section>
+          <section className="p-5 sm:p-7" aria-labelledby="funds-update-heading">
+            <h3 id="funds-update-heading" className="text-xl font-semibold tracking-tight text-neutral-950 dark:text-white">Further funds received from Fior</h3>
+            <p className="mt-3 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">Myreside has confirmed receipt of further funds from Fior into the James Square sinking fund. Allocation and reconciliation are being clarified.</p>
+            <Link href="/fior-info" className={`mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-sky-800 underline-offset-4 hover:underline dark:text-sky-300 ${focusRing}`}>Fior information for owners <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+          </section>
+        </div>
+      </div>
+      <p className="border-t border-neutral-200/80 px-5 py-4 text-xs leading-relaxed text-neutral-500 dark:border-white/10 dark:text-neutral-400 sm:px-8">Based on committee and Myreside correspondence through 31 December 2026. Owners should refer to their individual Myreside notices for payment instructions.</p>
+    </article>
   );
 }
 

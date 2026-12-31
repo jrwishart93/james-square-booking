@@ -87,10 +87,10 @@ export const noticeSummaries: NoticeSummary[] = [
   {
     id: 'pool-safety-review',
     badge: 'Swimming pool',
-    title: 'Swimming Pool: Important October 2026 Update',
+    title: 'January Update: Pool Repairs, Surveys and Funds',
     summary:
-      'Myreside Management issued an update in October 2026 following an independent RLSS UK safety review. The pool remains closed and is to be drained while repairs and further assessments take place.',
-    date: 'October 2026',
+      'The Calorex repair has conditional committee approval. Read the latest on pool drainage, building surveys, the survey contribution and further funds received from Fior.',
+    date: '1 January 2027',
     tone: 'urgent',
     featured: true,
   },
@@ -123,7 +123,7 @@ export const noticeSummaries: NoticeSummary[] = [
     badge: 'Resident notice',
     title: 'Pool, Gym and Sauna Closed',
     summary:
-      'The swimming pool, gym and sauna closed on safety grounds after the plant room failure and remain closed. No reopening date has been set; see the October 2026 pool update for the latest position.',
+      'The swimming pool, gym and sauna closed on safety grounds after the plant room failure and remain closed. No reopening date has been set; see the January 2027 committee update for the latest position.',
     date: 'Updated June 2026',
     tone: 'urgent',
   },
@@ -219,12 +219,13 @@ export function PoolNotice() {
       </div>
 
       <h2 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
-        Pool &amp; Facilities Update
+        Pool &amp; Facilities: June 2026 Background
       </h2>
       <p className="mt-1 text-xs font-medium uppercase tracking-wide text-sky-800/80 dark:text-sky-200/80">
-        Last Updated: June 2026
+        Historical update: June 2026
       </p>
 
+      <p className="mt-3 text-sm font-semibold"><Link href="/updates#pool-safety-review" className="underline underline-offset-4">Read the January 2027 update for the current position.</Link></p>
       <div className="mt-3 text-sm leading-relaxed text-neutral-800 dark:text-neutral-200">
         <p>
           The swimming pool, gym and sauna facilities remain closed due to safety concerns following

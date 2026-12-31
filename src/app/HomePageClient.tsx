@@ -196,7 +196,7 @@ function SectionHeader({
  * Falls back to the shared explainer as soon as any facility reopens.
  */
 const homeFacilitiesExplainer = allFacilitiesClosed
-  ? 'The swimming pool remains closed after an independent safety review in October 2026 identified significant concerns with its current design. Further repairs, professional advice and owner consideration will be needed before reopening can be considered. The gym and sauna also remain closed, and booking is unavailable in the meantime.'
+  ? 'The pool, gym and sauna remain closed. The committee has conditionally approved the Calorex repair; the contractor’s confirmations and a repair date are awaited. There is no confirmed reopening date, and booking remains unavailable.'
   : facilitiesExplainer;
 
 /** ------------------------------------------------
@@ -280,7 +280,7 @@ function FacilitiesStatus({
             href="#pool-safety-review"
             className="inline-flex items-center justify-center gap-1.5 rounded-full bg-neutral-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-neutral-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200"
           >
-            Read the October 2026 pool update
+            Read the latest pool update
             <ArrowRight className="h-3.5 w-3.5" />
           </a>
           <Link
@@ -744,13 +744,26 @@ function NewToJamesSquare({ reduceMotion }: { reduceMotion: boolean }) {
  *  Page
  *  ------------------------------------------------ */
 function HomeModel() {
-  return <section className="mx-auto mt-8 max-w-6xl sm:mt-12" aria-labelledby="home-model-title">
-    <div className="mb-4 px-1 sm:mb-5">
-      <h2 id="home-model-title" className="text-2xl font-semibold tracking-tight sm:text-3xl">James Square in 3D</h2>
-      <p className="mt-1 text-sm text-neutral-500 dark:text-neutral-400">Explore our buildings, day and night.</p>
-    </div>
-    <JamesSquareViewer />
-  </section>;
+  const [open, setOpen] = useState(false);
+  return (
+    <section className="mx-auto mt-12 max-w-6xl sm:mt-16" aria-labelledby="home-model-title">
+      <div className={`${glass} overflow-hidden`}>
+        <div className="grid items-center gap-5 p-5 sm:grid-cols-[160px_1fr_auto] sm:p-6">
+          <div className="relative h-28 overflow-hidden rounded-xl sm:h-24">
+            <Image src="/images/buildingimages/Day-drone-js.png" alt="James Square from above" fill sizes="(min-width: 640px) 160px, 90vw" className="object-cover" />
+          </div>
+          <div>
+            <h2 id="home-model-title" className="text-xl font-semibold tracking-tight">Explore James Square in 3D</h2>
+            <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">Take a closer look at the buildings and gardens, by day or night.</p>
+          </div>
+          <button type="button" aria-expanded={open} aria-controls="home-model-viewer" onClick={() => setOpen(value => !value)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-neutral-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-neutral-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 dark:bg-white dark:text-neutral-950">
+            {open ? 'Close viewer' : 'Open 3D viewer'} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+        <div id="home-model-viewer">{open ? <div className="p-3 pt-0 sm:p-5 sm:pt-0"><JamesSquareViewer /></div> : null}</div>
+      </div>
+    </section>
+  );
 }
 
 export default function HomePageClient() {
@@ -831,7 +844,7 @@ export default function HomePageClient() {
           {/* Content */}
           <motion.div
             style={{ y: heroContentY, opacity: heroContentOpacity }}
-            className="relative z-10 flex min-h-[320px] flex-col items-center justify-end px-6 pb-8 pt-16 text-center sm:min-h-[460px] sm:pb-12 lg:min-h-[520px]"
+            className="relative z-10 flex min-h-[240px] flex-col items-center justify-end px-6 pb-8 pt-16 text-center sm:min-h-[300px] sm:pb-9 lg:min-h-[340px]"
           >
             <motion.p
               variants={fadeUpVariants(reduceMotion)}
@@ -855,7 +868,10 @@ export default function HomePageClient() {
         </motion.div>
       </section>
 
-      <HomeModel />
+      <section className="mx-auto mt-6 max-w-6xl sm:mt-8" aria-label="January committee update">
+        <PoolSafetyUpdateCard />
+      </section>
+      <FacilitiesStatus noticeCount={notices.length} reduceMotion={reduceMotion} />
 
       {/* COMMUNITY WHATSAPP INVITATION */}
       {featuredIds.has('community-whatsapp') ? (
@@ -905,11 +921,7 @@ export default function HomePageClient() {
               <CommitteeMeetingsCard compact />
             </motion.div>
           ) : null}
-          {featuredIds.has('pool-safety-review') ? (
-            <motion.div variants={cardRevealVariants(reduceMotion)}>
-              <PoolSafetyUpdateCard compact />
-            </motion.div>
-          ) : null}
+
           {featuredIds.has('gym-proposal') ? (
             <motion.div variants={cardRevealVariants(reduceMotion)} className="md:col-span-2">
               <GymProposalCard />
@@ -923,8 +935,6 @@ export default function HomePageClient() {
         </motion.div>
       </section>
 
-      {/* FACILITIES STATUS */}
-      <FacilitiesStatus noticeCount={notices.length} reduceMotion={reduceMotion} />
 
       {/* OWNERS AND RESIDENTS */}
       <AudienceDoors reduceMotion={reduceMotion} />
@@ -965,6 +975,8 @@ export default function HomePageClient() {
 
       {/* LIVING HERE */}
       <LivingHere reduceMotion={reduceMotion} />
+
+      <HomeModel />
 
       {/* PHOTO CAROUSEL */}
       <PhotoCarousel />

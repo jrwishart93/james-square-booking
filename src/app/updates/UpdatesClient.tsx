@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { PoolSafetyUpdateCard } from '@/components/home/communityUpdates';
 import { ArrowLeft } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import {
@@ -35,7 +36,7 @@ export default function UpdatesClient() {
   const past = resolved ? orderedNotices.filter((notice) => !isNoticeActive(notice)) : [];
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:py-14">
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:py-14">
       <Link
         href="/"
         className="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-600 transition-colors hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
@@ -52,6 +53,8 @@ export default function UpdatesClient() {
         </p>
       </header>
 
+      <div className="mb-8"><PoolSafetyUpdateCard /></div>
+      <h2 className="mb-5 text-xl font-semibold">Earlier notices and background</h2>
       <div className="space-y-6">
         {current.map((notice) => {
           const Component = noticeComponents[notice.id];
