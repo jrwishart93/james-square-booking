@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -30,19 +33,24 @@ const legalLinks = [
 ];
 
 export default function Footer() {
+  // Pages are built ahead of time, so reading the clock while rendering makes the
+  // server and browser disagree once the year changes (a hydration error).
+  const [year, setYear] = useState(2027);
+  useEffect(() => setYear(new Date().getFullYear()), []);
+
   return (
     <footer className="mt-12">
       <div className="jqs-glass rounded-t-3xl rounded-b-none border border-slate-200/60 dark:border-slate-800/60">
         <div className="max-w-6xl mx-auto px-3 sm:px-6 py-4 md:py-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 md:gap-10 text-[10px] sm:text-[11px] md:text-sm text-slate-600 dark:text-slate-300">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 md:gap-10 text-xs md:text-sm text-slate-600 dark:text-slate-300">
             <section className="min-w-0 flex flex-col gap-2 md:gap-3">
               <div className="hidden md:flex items-center gap-3">
                 <LogoMark />
-                <h2 className="text-[10px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                   About
                 </h2>
               </div>
-              <h2 className="md:hidden text-[10px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+              <h2 className="md:hidden text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                 About
               </h2>
               <p className="break-words leading-tight md:leading-relaxed text-slate-600 dark:text-slate-300">
@@ -52,7 +60,7 @@ export default function Footer() {
             </section>
 
             <section className="min-w-0 flex flex-col gap-2 md:gap-3">
-              <h2 className="text-[10px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+              <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                 Contact
               </h2>
               <ul className="space-y-2 md:space-y-3">
@@ -63,18 +71,18 @@ export default function Footer() {
                       href={`mailto:${email}`}
                     >
                       <MailIcon className="h-3.5 w-3.5 shrink-0 md:h-4 md:w-4" />
-                      <span className="break-all text-[10px] sm:text-[11px] md:text-sm leading-tight">{email}</span>
+                      <span className="break-all text-xs md:text-sm leading-tight">{email}</span>
                     </a>
                   </li>
                 ))}
               </ul>
-              <p className="hidden md:block text-[11px] text-slate-500 dark:text-slate-400">
+              <p className="hidden md:block text-xs text-slate-500 dark:text-slate-400">
                 We respond during business hours and committee review windows.
               </p>
             </section>
 
             <section className="min-w-0 flex flex-col gap-2 md:gap-3">
-              <h2 className="text-[10px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+              <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                 Links
               </h2>
               <ul className="space-y-2 md:space-y-3">
@@ -85,7 +93,7 @@ export default function Footer() {
                       className="flex items-center gap-1.5 rounded-lg text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-300 dark:hover:text-slate-100 md:gap-2"
                     >
                       <Icon className="h-3.5 w-3.5 shrink-0 md:h-4 md:w-4" />
-                      <span className="break-words text-[10px] sm:text-[11px] md:text-sm leading-tight">{label}</span>
+                      <span className="break-words text-xs md:text-sm leading-tight">{label}</span>
                     </Link>
                   </li>
                 ))}
@@ -93,7 +101,7 @@ export default function Footer() {
             </section>
 
             <section className="min-w-0 flex flex-col gap-2 md:gap-3">
-              <h2 className="text-[10px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+              <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                 Privacy &amp; Legal
               </h2>
               <ul className="space-y-2 md:space-y-3">
@@ -104,7 +112,7 @@ export default function Footer() {
                       className="flex items-center gap-1.5 rounded-lg text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-300 dark:hover:text-slate-100 md:gap-2"
                     >
                       <ShieldIcon className="h-3.5 w-3.5 shrink-0 md:h-4 md:w-4" />
-                      <span className="break-words text-[10px] sm:text-[11px] md:text-sm leading-tight">
+                      <span className="break-words text-xs md:text-sm leading-tight">
                         {label}
                       </span>
                     </Link>
@@ -118,8 +126,8 @@ export default function Footer() {
             </section>
           </div>
 
-          <div className="mt-4 flex flex-col gap-1 border-t border-slate-200/70 dark:border-slate-700/60 pt-2 text-[10px] text-slate-500 dark:text-slate-400 sm:flex-row sm:items-center sm:justify-between">
-            <span>© {new Date().getFullYear()} James Square. All rights reserved.</span>
+          <div className="mt-4 flex flex-col gap-1 border-t border-slate-200/70 dark:border-slate-700/60 pt-2 text-xs text-slate-500 dark:text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+            <span>© {year} James Square. All rights reserved.</span>
             <span>
               Privacy enquiries:{" "}
               <a

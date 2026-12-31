@@ -55,12 +55,12 @@ export default function CookieConsentBanner() {
           <section
             aria-labelledby="consent-banner-title"
             aria-describedby="consent-banner-description"
-            className="consent-surface pointer-events-auto w-full max-w-2xl p-5 sm:p-6"
+            className="consent-surface consent-surface--banner pointer-events-auto w-full max-w-2xl p-4 sm:p-6"
             role="region"
           >
             <div className="flex items-start gap-3.5 sm:gap-4">
               <span
-                className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border text-[color:var(--text-secondary)]"
+                className="mt-0.5 hidden sm:flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border text-[color:var(--text-secondary)]"
                 style={{
                   borderColor: 'hsl(var(--glass-border))',
                   background: 'color-mix(in srgb, var(--glass-bg-light) 70%, transparent)',
@@ -69,7 +69,7 @@ export default function CookieConsentBanner() {
                 <CookieIcon className="h-5 w-5" />
               </span>
 
-              <div className="min-w-0 space-y-2">
+              <div className="min-w-0 space-y-1.5">
                 <h2
                   className="text-base font-semibold text-[color:var(--text-primary)]"
                   id="consent-banner-title"
@@ -77,7 +77,7 @@ export default function CookieConsentBanner() {
                   A note about cookies
                 </h2>
                 <p
-                  className="text-sm leading-relaxed text-[color:var(--text-secondary)]"
+                  className="text-[13px] leading-snug sm:text-sm sm:leading-relaxed text-[color:var(--text-secondary)]"
                   id="consent-banner-description"
                 >
                   James Square uses a small number of essential cookies to keep you signed in and
@@ -95,7 +95,7 @@ export default function CookieConsentBanner() {
               </div>
             </div>
 
-            <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-3 flex flex-col gap-1 sm:mt-5 sm:flex-row sm:gap-2.5 sm:items-center sm:justify-between">
               <button
                 className="consent-btn consent-btn--ghost order-3 sm:order-1"
                 onClick={openPreferences}
@@ -104,17 +104,17 @@ export default function CookieConsentBanner() {
                 Cookie Preferences
               </button>
 
-              {/* See the preferences panel: Accept All leads the stack on phones. */}
-              <div className="flex flex-col-reverse gap-2.5 sm:order-2 sm:flex-row sm:items-center">
+              {/* Same style and size for both, so refusing is as easy as accepting. */}
+              <div className="grid grid-cols-2 gap-2.5 sm:order-2">
                 <button
-                  className="consent-btn consent-btn--secondary"
+                  className="consent-btn consent-btn--choice"
                   onClick={acceptEssentialOnly}
                   type="button"
                 >
                   Essential Only
                 </button>
                 <button
-                  className="consent-btn consent-btn--primary"
+                  className="consent-btn consent-btn--choice"
                   onClick={acceptAll}
                   ref={acceptRef}
                   type="button"
