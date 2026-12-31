@@ -13,6 +13,8 @@
   padding: 12px 0 24px;
 }
 :global(body):has(.page) { background: #f7f9f8; }
+:global(body):has(.page)::before { display: none; }
+:global(body):has(.page) :global(.site-header) { box-shadow: 0 4px 18px rgb(32 91 73 / .08); }
 .page * { box-sizing: border-box; }
 .page :is(section, article, [id]) { scroll-margin-top: 100px; }
 .page :is(a, button, summary):focus-visible { outline: 2px solid var(--home-accent); outline-offset: 5px; }
