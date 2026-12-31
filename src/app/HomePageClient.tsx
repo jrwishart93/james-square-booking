@@ -60,7 +60,7 @@ function LatestUpdates() {
       <div className={styles.newsGrid}>
         <article className={styles.poolStory}>
           <div className={styles.poolPhoto}>
-            <Image src="/images/home-photos/02-poolatnight.png" alt="James Square’s swimming pool, currently closed" fill sizes="(min-width: 1024px) 680px, (min-width: 768px) 60vw, 100vw" className={styles.cover} />
+            <Image src="/images/pool-updates/poolfromcorner.webp" alt="James Square’s swimming pool, currently closed" fill sizes="(min-width: 1024px) 680px, (min-width: 768px) 60vw, 100vw" className={styles.cover} />
           </div>
           <div className={styles.storyBody}>
             <h3>Progress on the pool dehumidifier</h3>

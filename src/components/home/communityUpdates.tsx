@@ -429,7 +429,7 @@ export function PoolSafetyUpdateCard({ className = '', anchor = true }: CardProp
       <div className="grid lg:grid-cols-2">
         <section className="border-b border-neutral-200/80 dark:border-white/10 lg:border-b-0 lg:border-r" aria-labelledby="pool-repair-heading">
           <div className="relative h-40 overflow-hidden sm:h-48">
-            <Image src="/images/home-photos/02-poolatnight.png" alt="The James Square swimming pool, currently closed" fill sizes="(min-width: 1024px) 576px, 100vw" className="object-cover" />
+            <Image src="/images/pool-updates/pool.webp" alt="The James Square swimming pool, currently closed" fill sizes="(min-width: 1024px) 576px, 100vw" className="object-cover" />
           </div>
           <div className="p-5 sm:p-8">
             <div className="flex items-center gap-2 text-sm font-semibold text-sky-800 dark:text-sky-300"><Waves className="h-5 w-5" aria-hidden="true" /> Swimming pool</div>
