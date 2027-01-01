@@ -344,7 +344,10 @@ export default function LivingHerePage() {
               Every property has one allocated parking space. Spaces are clearly numbered.
             </Fact>
             <Fact icon={KeyRound} title="One gate fob per property">
-              Each property is given one fob for the car park gates.
+              Each property is given one fob for the car park gates.{' '}
+              <a href="#vehicle-gates" className="font-semibold underline underline-offset-4">
+                Watch the 30-second guide
+              </a>
             </Fact>
             <Fact icon={Ban} title="No guest parking">
               There is no visitor parking inside James Square. Don&rsquo;t use anyone else&rsquo;s space unless the
@@ -354,6 +357,38 @@ export default function LivingHerePage() {
               Use Caledonian Crescent and the surrounding streets. Council parking restrictions apply, so check the
               signs.
             </Fact>
+          </div>
+        </Card>
+        <Card className="mt-5">
+          <div id="vehicle-gates" className="grid scroll-mt-40 items-center gap-5 lg:grid-cols-2">
+            <div>
+              <h3 id="vehicle-gates-title" className="text-xl font-semibold tracking-tight">
+                How to open the car park gates
+              </h3>
+              <ol id="vehicle-gates-steps" className="mt-3 list-decimal space-y-2 pl-5 marker:font-semibold">
+                <li>From Caledonian Crescent, stop beside the striped post on your right, next to door 65.</li>
+                <li>Tap the black fob against the black face of the purple reader.</li>
+                <li>Wait for both gates to open fully, then drive through slowly.</li>
+              </ol>
+              <a
+                className="mt-4 inline-block text-sm font-semibold underline underline-offset-4"
+                href="/videos/vehicle-gates.mp4"
+              >
+                Open the silent video (30 seconds)
+              </a>
+            </div>
+            <video
+              aria-labelledby="vehicle-gates-title"
+              aria-describedby="vehicle-gates-steps"
+              className="aspect-video w-full rounded-xl bg-black"
+              width={1280}
+              height={720}
+              controls
+              playsInline
+              preload="none"
+              poster="/videos/vehicle-gates.jpg"
+              src="/videos/vehicle-gates.mp4"
+            />
           </div>
         </Card>
       </Section>
