@@ -33,7 +33,15 @@
 .heroDusk { opacity: var(--dusk); background: linear-gradient(to bottom, #2b2a5c 0%, #a4556a 26%, #e8985a 44%, #7a4a58 100%); mix-blend-mode: soft-light; }
 .heroNight { opacity: min(1, var(--night) * 4); -webkit-mask-image: linear-gradient(to bottom, #000 calc(var(--night) * 170% - 70%), transparent calc(var(--night) * 170%)); mask-image: linear-gradient(to bottom, #000 calc(var(--night) * 170% - 70%), transparent calc(var(--night) * 170%)); }
 .heroStage::before { content: ''; position: absolute; inset: 0; z-index: 1; opacity: calc(1 - var(--night) * .65); background: linear-gradient(100deg, rgb(9 22 46 / .74) 0%, rgb(9 22 46 / .56) 36%, rgb(9 22 46 / .12) 74%, rgb(9 22 46 / 0) 100%); -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 82%); mask-image: linear-gradient(to bottom, #000 45%, transparent 82%); pointer-events: none; }
-.heroStage > :is(.heroCopy, .status) { position: relative; z-index: 2; }
+.heroStage > :is(.heroCopy, .heroFoot) { position: relative; z-index: 2; }
+.scrollCue { position: absolute; left: 50%; bottom: calc(100% + 18px); transform: translateX(-50%); display: flex; align-items: center; gap: 14px; padding: 12px 20px 12px 22px; border-radius: 999px; background: rgb(9 22 46 / .82); font-size: 15px; font-weight: 600; line-height: 1; white-space: nowrap; pointer-events: none; }
+/* The line fills as night falls, while a light runs down it to invite scrolling. */
+.scrollCue i { position: relative; width: 4px; height: 48px; overflow: hidden; border-radius: 4px; background: rgb(255 255 255 / .28); }
+.scrollCue i::before, .scrollCue i::after { content: ''; position: absolute; inset: 0; }
+.scrollCue i::before { background: #ffd48a; transform: scaleY(var(--night)); transform-origin: top; }
+.scrollCue i::after { background: linear-gradient(to bottom, transparent, #fff); transform: translateY(-100%); animation: home-scroll-cue 2s cubic-bezier(.6, 0, .3, 1) infinite; }
+@keyframes home-scroll-cue { 0% { transform: translateY(-100%); } 75%, 100% { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { .scrollCue i::after { animation: none; } }
 .heroCopy { animation: home-enter 500ms ease-out both; }
 @supports (height: 100svh) {
   /* Pinned only where the whole hero fits on screen, so nothing is ever cut off. */
@@ -197,6 +205,8 @@
   .heroScene img { object-position: 60% 50%; }
   .eyebrow { letter-spacing: .1em; }
   .hero h1 { font-size: clamp(52px, 17vw, 92px); }
+  .scrollCue { bottom: calc(100% + 12px); gap: 12px; padding: 9px 16px 9px 18px; font-size: 14px; }
+  .scrollCue i { height: 36px; }
   .heroActions { margin-top: 18px; gap: 8px; }
   .heroPrimary, .heroSecondary { padding-inline: 17px; font-size: 14px; }
   .heroDescription { margin-top: 16px !important; font-size: 16px; }

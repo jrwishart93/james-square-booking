@@ -235,7 +235,10 @@ function Hero() {
             <a href="#living-here" className={styles.heroSecondary}>Living here</a>
           </div>
         </section>
-        <FacilitiesStatus />
+        <div className={styles.heroFoot}>
+          <div className={styles.scrollCue} aria-hidden="true"><span>Keep scrolling</span><i /></div>
+          <FacilitiesStatus />
+        </div>
       </div>
     </div>
   );
