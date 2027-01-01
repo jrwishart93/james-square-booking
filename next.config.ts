@@ -170,6 +170,8 @@ const nextConfig: NextConfig = {
 
 const withPWAConfig = withPWA({
   dest: "public",
+  // Cache the poster at install time and fetch the gate video on playback.
+  publicExcludes: ["!noprecache/**/*", "!videos/vehicle-gates.mp4"],
   disable: process.env.NODE_ENV === "development",
   runtimeCaching: [
     // Private committee responses must never enter the PWA's default API cache.
