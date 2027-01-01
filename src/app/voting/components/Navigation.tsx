@@ -6,7 +6,7 @@ const Navigation: React.FC = () => {
   const linkClass = ({ isActive }: { isActive: boolean }) =>
     `flex flex-1 items-center justify-center gap-2 py-3 px-4 text-sm font-medium rounded-full transition-all duration-300 ${
       isActive
-        ? 'bg-gradient-to-r from-cyan-50 to-indigo-50 text-cyan-700 border border-cyan-100 shadow-[0_10px_30px_rgba(12,74,110,0.12)]'
+        ? 'bg-gradient-to-r from-cyan-50 to-indigo-50 text-cyan-700 border border-cyan-100 shadow-[0_10px_30px_rgba(53,86,130,0.12)]'
         : 'text-slate-600 hover:text-slate-800 hover:bg-slate-100'
     }`;
 

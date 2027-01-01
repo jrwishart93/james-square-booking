@@ -14,12 +14,12 @@ export default function WhatsAppInvite() {
   return (
     <aside
       aria-labelledby={headingId}
-      className="rounded-3xl border border-emerald-600/20 bg-gradient-to-br from-emerald-50 to-white p-5 sm:p-6 dark:border-emerald-400/20 dark:from-emerald-950/40 dark:to-slate-900"
+      className="rounded-3xl border border-navy-600/20 bg-gradient-to-br from-navy-50 to-white p-5 sm:p-6 dark:border-navy-400/20 dark:from-navy-950/40 dark:to-slate-900"
     >
       <div className="flex items-center gap-2.5">
         <span
           aria-hidden="true"
-          className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600/10 text-emerald-700 dark:text-emerald-300"
+          className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-navy-600/10 text-navy-700 dark:text-navy-300"
         >
           <MessageCircle className="size-5" />
         </span>

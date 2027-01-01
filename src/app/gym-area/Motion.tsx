@@ -76,7 +76,7 @@ export function ScrollLine({ className = '' }: { className?: string }) {
   return (
     <span ref={ref} aria-hidden="true" className={`absolute w-[2px] rounded-full bg-slate-200 dark:bg-white/10 ${className}`}>
       <motion.span
-        className="absolute inset-0 origin-top rounded-full bg-emerald-500 dark:bg-emerald-400"
+        className="absolute inset-0 origin-top rounded-full bg-navy-500 dark:bg-navy-400"
         style={{ scaleY: reduce ? 1 : scaleY }}
       />
     </span>
@@ -96,7 +96,7 @@ export function ProgressBar({ value, label }: { value: number; label: string }) 
       className="h-2.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-white/10"
     >
       <motion.div
-        className="h-full origin-left rounded-full bg-gradient-to-r from-emerald-500 to-sky-500"
+        className="h-full origin-left rounded-full bg-gradient-to-r from-navy-500 to-sky-500"
         style={{ width: `${value}%` }}
         initial={{ scaleX: reduce ? 1 : 0 }}
         whileInView={{ scaleX: 1 }}

@@ -602,7 +602,7 @@ export default function OwnersVotingPage() {
                     type="submit"
                     fullWidth
                     isLoading={submittingQuestion}
-                    className="py-4 text-base shadow-[0_12px_40px_rgba(56,189,248,0.35)]"
+                    className="py-4 text-base shadow-[0_12px_40px_rgba(53,86,130,0.35)]"
                   >
                     Publish Question
                   </Button>
@@ -787,7 +787,7 @@ export default function OwnersVotingPage() {
                                     }}
                                     className={`relative flex items-center p-4 rounded-xl border cursor-pointer transition-all duration-200 group ${
                                       isSelected
-                                        ? "border-cyan-500/60 bg-cyan-50 shadow-[0_0_24px_rgba(6,182,212,0.12)] dark:bg-cyan-500/10 dark:border-cyan-500/50"
+                                        ? "border-cyan-500/60 bg-cyan-50 shadow-[0_0_24px_rgba(53,86,130,0.12)] dark:bg-cyan-500/10 dark:border-cyan-500/50"
                                         : "border-black/10 bg-white/80 hover:bg-white dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10"
                                     } ${selectionDisabled ? "cursor-not-allowed opacity-80" : ""}`}
                                   >

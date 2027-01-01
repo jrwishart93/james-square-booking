@@ -29,8 +29,8 @@ function store(group: WhatsAppGroup, url: string) {
 }
 
 const focusRing =
-  'focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent';
-const primary = `inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-emerald-700 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-800 disabled:opacity-70 sm:w-auto sm:text-base ${focusRing}`;
+  'focus:outline-none focus-visible:ring-2 focus-visible:ring-navy-600 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent';
+const primary = `inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-navy-700 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-navy-800 disabled:opacity-70 sm:w-auto sm:text-base ${focusRing}`;
 
 /**
  * Hides a WhatsApp invitation behind three questions only a resident would
@@ -101,7 +101,7 @@ export default function ResidentWhatsAppGate({
     return (
       <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-6">
         <div className="min-w-0 flex-1 space-y-3">
-          <p role="status" className="flex items-center gap-2 text-sm font-semibold text-emerald-800 dark:text-emerald-300">
+          <p role="status" className="flex items-center gap-2 text-sm font-semibold text-navy-800 dark:text-navy-300">
             <Check className="h-4 w-4" aria-hidden="true" />
             Thanks for confirming you live here.
           </p>
@@ -164,9 +164,9 @@ export default function ResidentWhatsAppGate({
               return (
                 <label
                   key={option.value}
-                  className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition focus-within:ring-2 focus-within:ring-emerald-600/40 ${
+                  className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition focus-within:ring-2 focus-within:ring-navy-600/40 ${
                     checked
-                      ? 'border-emerald-600 bg-emerald-50 text-emerald-950 dark:border-emerald-400 dark:bg-emerald-950/40 dark:text-emerald-50'
+                      ? 'border-navy-600 bg-navy-50 text-navy-950 dark:border-navy-400 dark:bg-navy-950/40 dark:text-navy-50'
                       : 'border-neutral-300 bg-white text-neutral-800 hover:border-neutral-400 dark:border-neutral-600 dark:bg-neutral-900 dark:text-neutral-200'
                   }`}
                 >

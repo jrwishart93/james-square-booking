@@ -717,7 +717,7 @@ export default function RepaymentRequest() {
                     onClick={() => setOutcome(selected ? null : id)}
                     className={`flex h-full flex-col rounded-2xl border p-5 text-left transition sm:p-6 ${focusRing} ${
                       selected
-                        ? "border-sky-500 bg-white shadow-[0_16px_40px_rgba(14,165,233,0.16)] ring-1 ring-sky-500 dark:border-sky-400 dark:bg-slate-900 dark:ring-sky-400"
+                        ? "border-sky-500 bg-white shadow-[0_16px_40px_rgba(53,86,130,0.16)] ring-1 ring-sky-500 dark:border-sky-400 dark:bg-slate-900 dark:ring-sky-400"
                         : `${glassPanel} hover:border-sky-300 dark:hover:border-sky-400/40`
                     }`}
                   >

@@ -760,7 +760,7 @@ export default function PoolSafetyClient() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
-    <div className="space-y-16 pb-20 sm:space-y-20">
+    <div className="reveal-safe space-y-16 pb-20 sm:space-y-20">
       {/* ---------------------------------------------------------------- Hero */}
       <section className="relative -mx-4 overflow-hidden sm:-mx-6 lg:mx-0 lg:rounded-[2.5rem]">
         <div className="relative min-h-[560px] w-full sm:min-h-[600px]">
@@ -773,7 +773,7 @@ export default function PoolSafetyClient() {
             className="object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/70 to-slate-950/30" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(56,189,248,0.25),transparent_45%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(53,86,130,0.25),transparent_45%)]" />
 
           <div className="relative z-10 flex min-h-[560px] flex-col justify-end px-5 py-10 sm:min-h-[600px] sm:px-10 sm:py-14 lg:px-14">
             <motion.div

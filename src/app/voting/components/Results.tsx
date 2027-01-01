@@ -156,7 +156,7 @@ const Results: React.FC = () => {
                      color: '#0f172a',
                      boxShadow: '0 18px 40px rgba(15,23,42,0.12)'
                    }}
-                   itemStyle={{ color: '#0891b2' }}
+                   itemStyle={{ color: '#27446b' }}
                 />
                  <Bar dataKey="votes" radius={[4, 4, 0, 0]}>
                     {summaryData.map((entry, index) => (
@@ -165,8 +165,8 @@ const Results: React.FC = () => {
                  </Bar>
                  <defs>
                    <linearGradient id="barGradient" x1="0" y1="0" x2="0" y2="1">
-                     <stop offset="0%" stopColor="#22d3ee" stopOpacity={1}/>
-                     <stop offset="100%" stopColor="#6366f1" stopOpacity={0.8}/>
+                     <stop offset="0%" stopColor="#4c6f9f" stopOpacity={1}/>
+                     <stop offset="100%" stopColor="#1c3454" stopOpacity={0.8}/>
                    </linearGradient>
                  </defs>
                </BarChart>
@@ -290,10 +290,10 @@ const Results: React.FC = () => {
                       <div className="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden ring-1 ring-slate-200">
                         {/* Visual Bar Fill */}
                         <div
-                          className="h-full rounded-full transition-all duration-1000 ease-out relative shadow-[0_10px_25px_rgba(8,145,178,0.25)]"
+                          className="h-full rounded-full transition-all duration-1000 ease-out relative shadow-[0_10px_25px_rgba(53,86,130,0.25)]"
                           style={{
                             width: `${res.percentage}%`,
-                            background: 'linear-gradient(90deg, #6366f1 0%, #06b6d4 100%)'
+                            background: 'linear-gradient(90deg, #1c3454 0%, #4c6f9f 100%)'
                           }}
                         />
                       </div>

@@ -28,7 +28,7 @@ export default function AppPromoSection({ className = '' }: AppPromoSectionProps
       className={`app-promo-section px-4 py-12 pb-16 text-center md:px-0 md:py-24 md:pb-36 ${className}`.trim()}
     >
       <motion.div
-        className="app-promo-icon-wrapper inline-flex transform-gpu drop-shadow-[0_0_28px_rgba(96,165,250,0.35)]"
+        className="app-promo-icon-wrapper inline-flex transform-gpu drop-shadow-[0_0_28px_rgba(53,86,130,0.35)]"
         animate={wrapperAnimation}
         transition={wrapperTransition}
       >

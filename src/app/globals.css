@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "../styles/palette.css";
 @import "../styles/glass.css";
 
 /* ===== App Theme (light/dark) ===== */
@@ -6,7 +7,7 @@
   --bg: 215 42% 97%;
   --fg: 222 47% 10%;
   --card: 0 0% 100% / 0.7;
-  --ring: 200 98% 60%;
+  --ring: 214 35% 46%;
   --border: 215 30% 62% / 0.22;
 
   /* Glass + status tokens */
@@ -22,10 +23,10 @@
   --safe-top: 0px;
   --content-gap: 12px;
 
-  --status-emerald: 145 63% 49%;  /* #2ECC71 - your booking */
-  --status-slate:   204 8% 52%;   /* #7F8C8D - booked by another */
-  --status-gold:     48 89% 50%;  /* #F1C40F - free use */
-  --status-coral:     6 78% 57%;  /* #E74C3C - cleaning */
+  --status-emerald: 153 42% 29%;  /* green-600 - your booking */
+  --status-slate:   213 15% 46%;  /* grey-500 - booked by another */
+  --status-gold:     43 54% 54%;  /* gold-400 - free use */
+  --status-coral:     3 50% 51%;  /* red-500 - cleaning */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -33,7 +34,7 @@
     --bg: 220 26% 10%;
     --fg: 210 40% 98%;
     --card: 220 26% 14% / 0.72;
-    --ring: 200 98% 70%;
+    --ring: 213 38% 73%;
     --border: 215 25% 85% / 0.14;
 
     --glass: 220 26% 17% / 0.65;       /* darker glass */
@@ -62,7 +63,7 @@ body {
   background-image:
     radial-gradient(1200px 880px at 15% -10%, hsla(210 40% 95% / 0.85), transparent 55%),
     radial-gradient(1200px 880px at 120% 0%, hsla(210 45% 92% / 0.7), transparent 50%),
-    linear-gradient(180deg, #f8fafc 0%, #eef2f7 30%, #ffffff 80%);
+    linear-gradient(180deg, #f7f9fb 0%, #eff3f7 30%, #ffffff 80%);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -165,7 +166,7 @@ body.app-mode .dashboard-tabs {
     color: var(--text-primary);
     background-image:
       radial-gradient(1200px 900px at 20% -20%, hsl(218 70% 75% / 0.08), transparent 55%),
-      radial-gradient(1200px 900px at 120% 10%, hsl(200 80% 70% / 0.08), transparent 55%),
+      radial-gradient(1200px 900px at 120% 10%, hsl(214 50% 70% / 0.08), transparent 55%),
       linear-gradient(180deg, #0c111a 0%, #0d1420 45%, #0b1018 100%);
   }
 }
@@ -173,19 +174,9 @@ body.app-mode .dashboard-tabs {
 /* Optional: soft neutral gradient background for “glass” pages */
 .jqs-gradient-bg {
   background:
-    radial-gradient(1400px 900px at 10% -10%, hsla(38 60% 95% / .8), transparent 55%),
-    radial-gradient(1200px 700px at 110% 10%, hsla(20 60% 96% / .8), transparent 55%),
+    radial-gradient(1400px 900px at 10% -10%, hsla(212 47% 95% / .8), transparent 55%),
+    radial-gradient(1200px 700px at 110% 10%, hsla(212 47% 96% / .8), transparent 55%),
     linear-gradient(hsl(var(--bg)), hsl(var(--bg)));
-}
-
-/* Subtle grain for depth */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQYV2P8z8DwHwAFyAJ2ZzUBWwAAAABJRU5ErkJggg==");
-  opacity: .06;
 }
 
 /* Reusable glass card (original kept, refined) */
@@ -589,12 +580,12 @@ body::before {
 .consent-btn--primary {
   background: var(--btn-primary-bg);
   color: var(--btn-primary-text);
-  box-shadow: 0 10px 26px rgb(37 99 235 / 0.28), inset 0 1px 0 rgb(255 255 255 / 0.28);
+  box-shadow: 0 10px 26px rgb(20 39 63 / 0.28), inset 0 1px 0 rgb(255 255 255 / 0.28);
 }
 
 .consent-btn--primary:hover {
   filter: brightness(1.06);
-  box-shadow: 0 14px 32px rgb(37 99 235 / 0.34), inset 0 1px 0 rgb(255 255 255 / 0.3);
+  box-shadow: 0 14px 32px rgb(20 39 63 / 0.34), inset 0 1px 0 rgb(255 255 255 / 0.3);
 }
 
 .consent-btn--secondary {
@@ -628,26 +619,26 @@ body::before {
 
 .consent-btn--choice {
   min-height: 44px;
-  background: #205b49;
+  background: var(--color-navy-800);
   color: #ffffff;
 }
 
 .consent-btn--choice:hover {
-  background: #163f33;
+  background: var(--color-navy-900);
 }
 
 @media (prefers-color-scheme: dark) {
   .consent-surface--banner {
-    background: #17251f;
+    background: var(--color-grey-900);
   }
 
   .consent-btn--choice {
-    background: #9cd3b7;
-    color: #122c20;
+    background: var(--color-navy-200);
+    color: var(--color-navy-950);
   }
 
   .consent-btn--choice:hover {
-    background: #b5e3cb;
+    background: var(--color-navy-100);
   }
 }
 
@@ -679,7 +670,7 @@ body::before {
 }
 
 .consent-toggle-input:checked + .consent-toggle {
-  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  background: var(--color-navy-800);
   border-color: transparent;
 }
 
@@ -840,4 +831,14 @@ body::before {
 .jqs-print-doc .jqs-print-footer {
   margin-top: 1.5rem;
   font-size: 9pt;
+}
+
+/* Framer Motion's server-rendered start state (opacity: 0) survives hydration when
+   a page swaps to plain markup for reduced motion, which left content invisible. */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-safe [style*="opacity:0;"],
+  .reveal-safe [style*="opacity: 0;"] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

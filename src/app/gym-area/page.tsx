@@ -277,7 +277,7 @@ const card =
   'rounded-3xl border border-slate-200/80 bg-white/80 shadow-[0_12px_40px_rgba(15,23,42,0.06)] backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/60 dark:shadow-[0_20px_50px_rgba(0,0,0,0.35)]';
 const hoverLift =
   'transition duration-300 motion-safe:md:hover:-translate-y-1 md:hover:shadow-[0_18px_44px_rgba(15,23,42,0.10)] dark:md:hover:shadow-[0_24px_56px_rgba(0,0,0,0.5)]';
-const eyebrow = 'text-xs font-semibold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-400';
+const eyebrow = 'text-xs font-semibold uppercase tracking-[0.18em] text-navy-700 dark:text-navy-400';
 const h2Class = 'text-[1.75rem] font-semibold leading-tight tracking-tight text-slate-950 sm:text-4xl dark:text-white';
 const copy = 'space-y-4 text-[15px] leading-7 text-slate-700 sm:text-base sm:leading-8 dark:text-slate-300';
 const anchor = 'scroll-mt-[calc(var(--safe-top,0px)+var(--nav-height,4rem)+4.5rem)]';
@@ -286,8 +286,8 @@ const buttonBase =
 
 const statusStyles: Record<StageStatus, { badge: string; dot: string; icon: LucideIcon }> = {
   done: {
-    badge: 'bg-emerald-100 text-emerald-900 dark:bg-emerald-900/50 dark:text-emerald-100',
-    dot: 'bg-emerald-600 text-white dark:bg-emerald-500',
+    badge: 'bg-navy-100 text-navy-900 dark:bg-navy-900/50 dark:text-navy-100',
+    dot: 'bg-navy-600 text-white dark:bg-navy-500',
     icon: CheckCircle2,
   },
   active: {
@@ -297,7 +297,7 @@ const statusStyles: Record<StageStatus, { badge: string; dot: string; icon: Luci
   },
   pending: {
     badge: 'bg-amber-100 text-amber-900 dark:bg-amber-900/50 dark:text-amber-100',
-    dot: 'bg-amber-500 text-white',
+    dot: 'bg-amber-600 text-white',
     icon: Clock,
   },
   future: {
@@ -334,7 +334,7 @@ export default function GymAreaPage() {
       <header className="relative overflow-hidden rounded-[2rem] bg-slate-950 px-5 pb-10 pt-10 text-white shadow-[0_30px_80px_rgba(15,23,42,0.35)] sm:px-10 sm:pt-14 lg:px-14 lg:pb-14">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-32 -top-32 size-[28rem] rounded-full bg-emerald-500/20 blur-3xl"
+          className="pointer-events-none absolute -right-32 -top-32 size-[28rem] rounded-full bg-navy-500/20 blur-3xl"
         />
         <div
           aria-hidden="true"
@@ -342,7 +342,7 @@ export default function GymAreaPage() {
         />
         <div className="relative grid items-center gap-10 lg:grid-cols-[1.1fr_1fr]">
           <Reveal>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-300">
               Gym Relocation Proposal
             </p>
             <h1 className="mt-4 text-[2.5rem] font-bold leading-[1.05] tracking-tight sm:text-6xl">
@@ -352,7 +352,7 @@ export default function GymAreaPage() {
               Making better use of our existing facilities at James Square.
             </p>
             <p className="mt-6 flex flex-wrap gap-2 text-sm font-semibold">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/40 bg-emerald-400/10 px-3.5 py-1.5 text-emerald-100">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-navy-400/40 bg-navy-400/10 px-3.5 py-1.5 text-navy-100">
                 <ShieldCheck aria-hidden="true" className="size-4" />
                 Committee Supported
               </span>
@@ -462,7 +462,7 @@ export default function GymAreaPage() {
           <ul className="grid gap-4 sm:grid-cols-3 sm:gap-5">
             {benefits.map(({ icon: Icon, title, body }, index) => (
               <Reveal as="li" key={title} delay={index} className={`${card} ${hoverLift} p-6 sm:p-7`}>
-                <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">
+                <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-navy-100 text-navy-700 dark:bg-navy-900/40 dark:text-navy-300">
                   <Icon aria-hidden="true" className="size-6" />
                 </span>
                 <h3 className="mt-5 text-lg font-semibold text-slate-950 dark:text-white">{title}</h3>
@@ -542,7 +542,7 @@ export default function GymAreaPage() {
                     <ImageLabel>{stage.label}</ImageLabel>
                   </div>
                   <figcaption className="mt-4">
-                    <p className="font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+                    <p className="font-mono text-xs font-semibold text-navy-700 dark:text-navy-400">
                       Stage {index + 1}
                     </p>
                     <h3 className="mt-1 font-semibold leading-snug text-slate-950 sm:text-lg dark:text-white">
@@ -636,11 +636,11 @@ export default function GymAreaPage() {
             </Reveal>
           </div>
           <Reveal delay={2} className="rounded-[2rem] bg-slate-950 p-6 text-white shadow-[0_24px_60px_rgba(15,23,42,0.3)] sm:p-8">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300">What we are aiming for</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy-300">What we are aiming for</p>
             <ul className="mt-6 space-y-3">
               {conditions.map(({ icon: Icon, label }) => (
                 <li key={label} className="flex items-center gap-4 rounded-2xl bg-white/[0.06] p-4 ring-1 ring-white/10">
-                  <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-400/15 text-emerald-300">
+                  <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-navy-400/15 text-navy-300">
                     <Icon aria-hidden="true" className="size-5" />
                   </span>
                   <span className="font-medium leading-6">{label}</span>
@@ -672,7 +672,7 @@ export default function GymAreaPage() {
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {costs.map(({ icon: Icon, title, body }, index) => (
               <Reveal as="li" key={title} delay={index} className={`${card} ${hoverLift} p-5 sm:p-6`}>
-                <Icon aria-hidden="true" className="size-6 text-emerald-700 dark:text-emerald-400" />
+                <Icon aria-hidden="true" className="size-6 text-navy-700 dark:text-navy-400" />
                 <h3 className="mt-4 font-semibold text-slate-950 dark:text-white">{title}</h3>
                 <p className="mt-2 text-sm leading-6 text-slate-700 dark:text-slate-300">{body}</p>
               </Reveal>
@@ -761,7 +761,7 @@ export default function GymAreaPage() {
           <div className="grid lg:grid-cols-[1.2fr_1fr]">
             <div className="p-6 sm:p-10 lg:p-14">
               <Reveal>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300">Future improvements</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy-300">Future improvements</p>
                 <h2 id="future" className="mt-3 text-[1.75rem] font-semibold leading-tight tracking-tight sm:text-4xl">
                   A Gym We Can Improve Over Time
                 </h2>
@@ -773,7 +773,7 @@ export default function GymAreaPage() {
               <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
                 {futureIdeas.map((idea, index) => (
                   <Reveal as="li" key={idea} delay={index} className="flex items-start gap-3 text-[15px] leading-6">
-                    <Dumbbell aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-emerald-300" />
+                    <Dumbbell aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-navy-300" />
                     {idea}
                   </Reveal>
                 ))}
@@ -841,7 +841,7 @@ export default function GymAreaPage() {
 
         <section aria-labelledby="feedback" className={`${card} p-6 text-center sm:p-12`}>
           <Reveal>
-            <MessageSquare aria-hidden="true" className="mx-auto size-8 text-emerald-700 dark:text-emerald-400" />
+            <MessageSquare aria-hidden="true" className="mx-auto size-8 text-navy-700 dark:text-navy-400" />
             <h2 id="feedback" className={`mt-4 ${h2Class}`}>
               Your Feedback Matters
             </h2>

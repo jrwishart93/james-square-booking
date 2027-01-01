@@ -12,7 +12,7 @@ type Props = {
   data: PieDatum[];
 };
 
-const COLORS = ["#22d3ee", "#6366f1", "#a78bfa"];
+const COLORS = ["#27446b", "#c9a44a", "#92a0b2"];
 
 export default function ResultsDonutChart({ data }: Props) {
   const total = useMemo(() => data.reduce((sum, d) => sum + d.value, 0), [data]);

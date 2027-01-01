@@ -1,22 +1,22 @@
-/* A residents' homepage: Geist, one green accent, solid surfaces and restrained motion.
+/* A residents' homepage: Geist, navy with gold highlights (see styles/palette.css), solid surfaces and restrained motion.
    Surfaces use 16px corners; buttons use pill corners; photos inherit their surface. */
 .page {
-  --home-bg: #f7f9f8;
+  --home-bg: #f7f9fb;
   --home-surface: #ffffff;
-  --home-tint: #eaf2ee;
-  --home-text: #192e29;
-  --home-muted: #53665f;
-  --home-accent: #205b49;
-  --home-border: #d9e3dd;
-  --home-closed-bg: #fbeedd;
-  --home-closed-text: #7a4208;
+  --home-tint: #edf2f8;
+  --home-text: #14273f;
+  --home-muted: #4a586b;
+  --home-accent: #1c3454;
+  --home-border: #d9e1ea;
+  --home-closed-bg: #f5ecd2;
+  --home-closed-text: #564115;
   color: var(--home-text);
   font-family: var(--font-geist-sans), Arial, sans-serif;
   padding: 12px 0 24px;
 }
-:global(body):has(.page) { background: #f7f9f8; }
+:global(body):has(.page) { background: #f7f9fb; }
 :global(body):has(.page)::before { display: none; }
-:global(body):has(.page) :global(.site-header) { box-shadow: 0 4px 18px rgb(32 91 73 / .08); }
+:global(body):has(.page) :global(.site-header) { box-shadow: 0 4px 18px rgb(20 39 63 / .08); }
 .page * { box-sizing: border-box; }
 .page :is(section, article, [id]) { scroll-margin-top: 100px; }
 .page :is(a, button, summary):focus-visible { outline: 2px solid var(--home-accent); outline-offset: 5px; }
@@ -38,7 +38,7 @@
 /* The line fills as night falls, while a light runs down it to invite scrolling. */
 .scrollCue i { position: relative; width: 4px; height: 48px; overflow: hidden; border-radius: 4px; background: rgb(255 255 255 / .28); }
 .scrollCue i::before, .scrollCue i::after { content: ''; position: absolute; inset: 0; }
-.scrollCue i::before { background: #ffd48a; transform: scaleY(var(--night)); transform-origin: top; }
+.scrollCue i::before { background: #dcc074; transform: scaleY(var(--night)); transform-origin: top; }
 .scrollCue i::after { background: linear-gradient(to bottom, transparent, #fff); transform: translateY(-100%); animation: home-scroll-cue 2s cubic-bezier(.6, 0, .3, 1) infinite; }
 @keyframes home-scroll-cue { 0% { transform: translateY(-100%); } 75%, 100% { transform: translateY(100%); } }
 @media (prefers-reduced-motion: reduce) { .scrollCue i::after { animation: none; } }
@@ -57,10 +57,10 @@
 .heroActions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 .button, .secondaryButton { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 12px 20px; border: 1px solid transparent; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 600; white-space: nowrap; text-decoration: none; transition: background 180ms, transform 180ms, border-color 180ms; }
 .button { background: var(--home-accent); color: #fff; }
-.button:hover { background: #163f33; }
+.button:hover { background: #14273f; }
 .heroPrimary, .heroSecondary { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 12px 22px; border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none; transition: background 180ms; }
-.heroPrimary { background: #fff; color: #17302a; }
-.heroPrimary:hover { background: #dcebe3; }
+.heroPrimary { background: #fff; color: #14273f; }
+.heroPrimary:hover { background: #e1e9f3; }
 .heroSecondary { color: #fff; border: 1px solid rgb(255 255 255 / .7); background: rgb(9 22 46 / .35); }
 .heroSecondary:hover { background: rgb(9 22 46 / .7); }
 .hero :is(.heroPrimary, .heroSecondary):focus-visible { outline-color: #fff; }
@@ -137,7 +137,7 @@
 .whatsApp h3 { font-size: 26px; font-weight: 550; line-height: 1.25; letter-spacing: -.035em; max-width: 15ch; }
 .whatsApp > p { margin-top: 14px; color: var(--home-muted); font-size: 14px; line-height: 1.7; }
 .whatsAppGate { margin-top: 24px; }
-.whatsAppGate :global(button[type='submit']), .whatsAppGate :global(button.bg-emerald-700), .whatsAppGate :global(a.bg-emerald-700) { background: var(--home-accent); color: #fff; font-family: inherit; font-size: 14px; }
+.whatsAppGate :global(button[type='submit']), .whatsAppGate :global(button.bg-navy-700), .whatsAppGate :global(a.bg-navy-700) { background: var(--home-accent); color: #fff; font-family: inherit; font-size: 14px; }
 .groupDetails { border-top: 1px solid var(--home-border); margin-top: 24px; padding-top: 10px; }
 .groupDetails summary { display: flex; justify-content: space-between; align-items: center; list-style: none; min-height: 44px; font-size: 13px; font-weight: 500; cursor: pointer; }
 .groupDetails summary::-webkit-details-marker { display: none; }
@@ -255,11 +255,11 @@
   .newHere { margin-top: 26px; }
 }
 @media (prefers-color-scheme: dark) {
-  .page { --home-bg: #111c19; --home-surface: #17251f; --home-tint: #1c3028; --home-text: #ecf3ef; --home-muted: #b1c2b9; --home-accent: #9cd3b7; --home-border: #31443a; --home-closed-bg: #41301a; --home-closed-text: #f3cd98; }
-  :global(body):has(.page) { background: #111c19; }
-  .button { background: #9cd3b7; color: #122c20; }
-  .button:hover { background: #b5e3cb; }
-  .whatsAppGate :global(button[type='submit']), .whatsAppGate :global(button.bg-emerald-700), .whatsAppGate :global(a.bg-emerald-700) { background: #9cd3b7; color: #122c20; }
+  .page { --home-bg: #0e1724; --home-surface: #172334; --home-tint: #1b2b40; --home-text: #eff3f7; --home-muted: #b3bfcd; --home-accent: #c6d4e6; --home-border: #2f3e52; --home-closed-bg: #463511; --home-closed-text: #ead9a6; }
+  :global(body):has(.page) { background: #0e1724; }
+  .button { background: #c6d4e6; color: #0c1a2d; }
+  .button:hover { background: #e1e9f3; }
+  .whatsAppGate :global(button[type='submit']), .whatsAppGate :global(button.bg-navy-700), .whatsAppGate :global(a.bg-navy-700) { background: #c6d4e6; color: #0c1a2d; }
 }
 @media (prefers-reduced-motion: reduce) {
   .page *, .page *::before, .page *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

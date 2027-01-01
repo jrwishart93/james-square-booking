@@ -438,7 +438,7 @@ const VotePage: React.FC = () => {
           <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between mb-4">
             <div className="flex">
               <span
-                className={`inline-flex px-3 py-1 text-xs font-bold tracking-wider uppercase rounded-full border shadow-[0_6px_20px_rgba(16,185,129,0.15)] ${
+                className={`inline-flex px-3 py-1 text-xs font-bold tracking-wider uppercase rounded-full border shadow-[0_6px_20px_rgba(43,106,79,0.15)] ${
                   isClosed
                     ? 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-white/10 dark:text-white/80 dark:border-white/20'
                     : isScheduled
@@ -518,7 +518,7 @@ const VotePage: React.FC = () => {
             </p>
           )}
           {hasExistingVote && (
-            <div className="mt-4 flex flex-col gap-2 text-sm font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-4 py-3 rounded-2xl shadow-[0_6px_20px_rgba(16,185,129,0.12)]">
+            <div className="mt-4 flex flex-col gap-2 text-sm font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-4 py-3 rounded-2xl shadow-[0_6px_20px_rgba(43,106,79,0.12)]">
               <div className="inline-flex items-center gap-2">
                 <Check size={14} />
                 <span>🗳️ Vote already submitted</span>
@@ -667,7 +667,7 @@ const VotePage: React.FC = () => {
                     relative flex items-center p-4 rounded-xl border transition-all duration-200 group
                     ${isOptionLocked ? 'cursor-not-allowed' : 'cursor-pointer'}
                     ${isSelected
-                      ? 'border-cyan-400/70 bg-cyan-50 shadow-[0_15px_40px_rgba(6,182,212,0.18)]'
+                      ? 'border-cyan-400/70 bg-cyan-50 shadow-[0_15px_40px_rgba(53,86,130,0.18)]'
                       : `border-slate-200 bg-white ${hoverStyles}`
                     }
                   `}

@@ -9,12 +9,12 @@
   --text-secondary: #334155;
   --muted: #475569;
 
-  --btn-primary-bg: linear-gradient(135deg, #2563eb, #1d4ed8);
+  --btn-primary-bg: var(--color-navy-800);
   --btn-primary-text: #f8fafc;
   --btn-secondary-bg: hsla(0, 0%, 100%, 0.62);
   --btn-secondary-text: #0f172a;
-  --btn-ghost-text: #1d4ed8;
-  --btn-ring: #7dd3fc;
+  --btn-ghost-text: var(--color-navy-700);
+  --btn-ring: var(--color-navy-500);
 
   --surface-blur: 18px;
 }
@@ -31,12 +31,12 @@
     --text-secondary: #cbd5e1;
     --muted: #94a3b8;
 
-    --btn-primary-bg: linear-gradient(135deg, #7dd3fc, #60a5fa);
+    --btn-primary-bg: var(--color-navy-200);
     --btn-primary-text: #0b1220;
     --btn-secondary-bg: hsla(220, 26%, 23%, 0.75);
     --btn-secondary-text: #e9edf5;
-    --btn-ghost-text: #93c5fd;
-    --btn-ring: #7dd3fc;
+    --btn-ghost-text: var(--color-navy-300);
+    --btn-ring: var(--color-navy-500);
 
     --surface-blur: 20px;
   }
@@ -129,17 +129,17 @@
 .liquid-button--primary {
   background: var(--btn-primary-bg);
   color: var(--btn-primary-text);
-  box-shadow: 0 18px 38px rgba(37, 99, 235, 0.28), 0 8px 18px rgba(15, 23, 42, 0.18);
+  box-shadow: 0 18px 38px rgba(20, 39, 63, 0.28), 0 8px 18px rgba(15, 23, 42, 0.18);
 }
 
 .liquid-button--primary:hover {
   transform: translateY(-1px);
-  box-shadow: 0 22px 46px rgba(37, 99, 235, 0.32), 0 10px 22px rgba(15, 23, 42, 0.2);
+  box-shadow: 0 22px 46px rgba(20, 39, 63, 0.32), 0 10px 22px rgba(15, 23, 42, 0.2);
 }
 
 .liquid-button--primary:active {
   transform: translateY(0);
-  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.26), inset 0 1px 0 var(--glass-highlight);
+  box-shadow: 0 12px 24px rgba(20, 39, 63, 0.26), inset 0 1px 0 var(--glass-highlight);
 }
 
 .liquid-button--secondary {

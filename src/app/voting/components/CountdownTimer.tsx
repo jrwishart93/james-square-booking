@@ -44,11 +44,11 @@ export default function CountdownTimer({ expiresAt, createdAt, label, helperText
 
   const strokeDashoffset = CIRCUMFERENCE * (1 - percent);
 
-  let strokeColor = '#22d3ee'; // cyan
+  let strokeColor = '#4c6f9f'; // navy-500
   if (isExpired) {
     strokeColor = '#cbd5e1'; // slate-300
   } else if (remainingMs <= 60_000) {
-    strokeColor = '#f59e0b'; // amber-500
+    strokeColor = '#b08a2f'; // gold-500
   }
 
   return (

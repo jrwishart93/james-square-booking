@@ -607,7 +607,7 @@ function PostCard({
         mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
       } hover:shadow-[var(--glass-shadow-lift)] sm:hover:-translate-y-1 ${
         isUnread
-          ? 'ring-1 ring-emerald-200/70 dark:ring-emerald-400/20 shadow-[0_0_0_1px_rgba(16,185,129,0.06)]'
+          ? 'ring-1 ring-emerald-200/70 dark:ring-emerald-400/20 shadow-[0_0_0_1px_rgba(43,106,79,0.06)]'
           : ''
       }`}
       style={{ transitionDelay: `${index * 50}ms` }}

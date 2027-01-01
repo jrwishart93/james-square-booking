@@ -102,7 +102,7 @@ export default function PoolBuildHero() {
 
   return (
     <section className="relative -mx-3 overflow-hidden bg-slate-950 text-white sm:-mx-5 lg:-mx-[calc((100vw-80rem)/2)]" aria-labelledby="pool-build-hero-title">
-      <div className="relative flex flex-col items-center justify-center gap-8 overflow-hidden bg-[radial-gradient(circle_at_50%_38%,rgba(56,189,248,0.20),transparent_34%),radial-gradient(circle_at_50%_115%,rgba(14,165,233,0.16),transparent_45%),linear-gradient(180deg,#020617_0%,#06111f_52%,#020617_100%)] px-5 py-10 sm:px-8 md:py-14">
+      <div className="relative flex flex-col items-center justify-center gap-8 overflow-hidden bg-[radial-gradient(circle_at_50%_38%,rgba(53,86,130,0.20),transparent_34%),radial-gradient(circle_at_50%_115%,rgba(53,86,130,0.16),transparent_45%),linear-gradient(180deg,#020617_0%,#06111f_52%,#020617_100%)] px-5 py-10 sm:px-8 md:py-14">
         <div className="pointer-events-none absolute left-1/2 top-1/2 h-[42rem] w-[42rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-300/10 blur-3xl" />
 
         <div className="relative z-10 w-full max-w-6xl text-center">

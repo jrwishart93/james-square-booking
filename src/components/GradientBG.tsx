@@ -14,7 +14,7 @@ const GradientBG = ({ children, className }: GradientBGProps) => {
   return (
     <div className={cx('relative w-full', className)}>
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(246,247,248,0.95),rgba(255,255,255,0.9)_55%,rgba(236,240,243,0.92)),radial-gradient(ellipse_at_bottom,_rgba(228,232,237,0.65),transparent_45%)] dark:bg-[radial-gradient(ellipse_at_top_left,rgba(99,102,241,0.28),transparent_45%),radial-gradient(ellipse_at_bottom_right,rgba(16,185,129,0.24),transparent_40%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(246,247,248,0.95),rgba(255,255,255,0.9)_55%,rgba(236,240,243,0.92)),radial-gradient(ellipse_at_bottom,_rgba(228,232,237,0.65),transparent_45%)] dark:bg-[radial-gradient(ellipse_at_top_left,rgba(53,86,130,0.28),transparent_45%),radial-gradient(ellipse_at_bottom_right,rgba(53,86,130,0.18),transparent_40%)]"
         aria-hidden
       />
       <div

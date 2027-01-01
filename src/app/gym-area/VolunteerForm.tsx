@@ -15,14 +15,14 @@ import {
 } from '@/lib/gymVolunteer';
 
 const field =
-  'mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-base text-slate-950 shadow-sm placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/30 aria-[invalid=true]:border-red-500 dark:border-slate-600 dark:bg-slate-900 dark:text-white';
+  'mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-base text-slate-950 shadow-sm placeholder:text-slate-400 focus:border-navy-600 focus:outline-none focus:ring-2 focus:ring-navy-600/30 aria-[invalid=true]:border-red-500 dark:border-slate-600 dark:bg-slate-900 dark:text-white';
 const labelClass = 'block text-sm font-semibold text-slate-900 dark:text-white';
 const optional = <span className="font-normal text-slate-500 dark:text-slate-400">(optional)</span>;
 const hintClass = 'mt-1 text-sm text-slate-500 dark:text-slate-400';
 const errorClass = 'mt-1.5 text-sm font-medium text-red-700 dark:text-red-300';
 const stepClass = 'flex items-center gap-3 text-base font-semibold text-slate-950 dark:text-white';
 const stepNumber =
-  'inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-emerald-700 text-sm font-bold text-white';
+  'inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-navy-700 text-sm font-bold text-white';
 
 // Fields shown inside the "optional details" panel; an error in one opens the panel.
 const OPTIONAL_FIELDS = ['phone', 'location', 'availability', 'comments'] as const;
@@ -44,9 +44,9 @@ function Chip({
 }) {
   return (
     <label
-      className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border px-3.5 py-2.5 text-sm font-medium transition focus-within:ring-2 focus-within:ring-emerald-600/40 ${
+      className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border px-3.5 py-2.5 text-sm font-medium transition focus-within:ring-2 focus-within:ring-navy-600/40 ${
         checked
-          ? 'border-emerald-600 bg-emerald-50 text-emerald-950 dark:border-emerald-400 dark:bg-emerald-950/40 dark:text-emerald-50'
+          ? 'border-navy-600 bg-navy-50 text-navy-950 dark:border-navy-400 dark:bg-navy-950/40 dark:text-navy-50'
           : 'border-slate-300 bg-white text-slate-800 hover:border-slate-400 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-200'
       }`}
     >
@@ -55,7 +55,7 @@ function Chip({
         aria-hidden="true"
         className={`inline-flex size-5 shrink-0 items-center justify-center rounded-md border transition ${
           checked
-            ? 'border-emerald-600 bg-emerald-600 text-white dark:border-emerald-400 dark:bg-emerald-500'
+            ? 'border-navy-600 bg-navy-600 text-white dark:border-navy-400 dark:bg-navy-500'
             : 'border-slate-400 bg-white dark:border-slate-500 dark:bg-slate-800'
         }`}
       >
@@ -138,7 +138,7 @@ export default function VolunteerForm() {
   if (state === 'sent') {
     return (
       <div role="status" className="flex flex-col items-center gap-3 py-8 text-center">
-        <CheckCircle2 aria-hidden="true" className="size-12 text-emerald-600 dark:text-emerald-400" />
+        <CheckCircle2 aria-hidden="true" className="size-12 text-navy-600 dark:text-navy-400" />
         <h3 className="text-xl font-semibold text-slate-950 dark:text-white">Thank you for offering to help</h3>
         <p className="max-w-md leading-7 text-slate-700 dark:text-slate-300">
           Your details have been passed to the committee, who will be in touch when there is something to help with.
@@ -220,7 +220,7 @@ export default function VolunteerForm() {
             aria-expanded={showOptional}
             aria-controls={`${id}-optional`}
             onClick={() => setShowOptional(open => !open)}
-            className="flex min-h-14 w-full items-center gap-3 rounded-2xl px-4 py-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600"
+            className="flex min-h-14 w-full items-center gap-3 rounded-2xl px-4 py-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy-600"
           >
             <span className="flex-1">
               <span className="block text-sm font-semibold text-slate-900 dark:text-white">Add optional details</span>
@@ -304,7 +304,7 @@ export default function VolunteerForm() {
         <label className="flex cursor-pointer items-start gap-3 rounded-2xl bg-slate-100 p-4 text-sm leading-6 text-slate-700 dark:bg-white/5 dark:text-slate-300">
           <input
             type="checkbox" name="privacyAcknowledgement" data-field="privacyAcknowledgement"
-            className="mt-0.5 size-5 shrink-0 accent-emerald-600" aria-invalid={!!errors.privacyAcknowledgement}
+            className="mt-0.5 size-5 shrink-0 accent-navy-600" aria-invalid={!!errors.privacyAcknowledgement}
             aria-describedby={describe('privacyAcknowledgement')} onChange={() => clearError('privacyAcknowledgement')}
           />
           <span>
@@ -332,7 +332,7 @@ export default function VolunteerForm() {
         <button
           type="submit"
           disabled={state === 'sending'}
-          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-6 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:opacity-70 sm:w-auto"
+          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-navy-700 px-6 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-navy-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-700 disabled:opacity-70 sm:w-auto"
         >
           {state === 'sending' && <Loader2 aria-hidden="true" className="size-5 animate-spin" />}
           {state === 'sending' ? 'Sending…' : 'Volunteer to Help'}

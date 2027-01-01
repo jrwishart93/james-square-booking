@@ -140,7 +140,7 @@ export default function Header() {
             className={[
               "relative px-3 py-2 rounded-xl transition-all active:scale-[0.97]",
               active
-                ? "bg-white/25 dark:bg-white/10 border border-white/30 dark:border-white/20 text-black dark:text-white shadow-[0_4px_20px_rgba(96,165,250,0.25)] backdrop-blur-xl font-semibold"
+                ? "bg-white/25 dark:bg-white/10 border border-white/30 dark:border-white/20 text-black dark:text-white shadow-[0_4px_20px_rgba(53,86,130,0.25)] backdrop-blur-xl font-semibold"
                 : "text-black/80 dark:text-white/80 hover:bg-white/15 dark:hover:bg-white/10"
             ].join(" ")}
           >
@@ -151,7 +151,7 @@ export default function Header() {
                   aria-hidden="true"
                 />
                 <span
-                  className="pointer-events-none absolute -inset-2 rounded-2xl bg-[radial-gradient(circle_at_30%_50%,rgba(96,165,250,0.35),transparent_70%)] blur-xl opacity-60"
+                  className="pointer-events-none absolute -inset-2 rounded-2xl bg-[radial-gradient(circle_at_30%_50%,rgba(53,86,130,0.35),transparent_70%)] blur-xl opacity-60"
                   aria-hidden="true"
                 />
               </>
@@ -215,7 +215,7 @@ export default function Header() {
               >
                 <span className="relative inline-flex items-center justify-center">
                   <span
-                    className="pointer-events-none absolute -inset-2 rounded-2xl blur-xl opacity-0 dark:opacity-70 bg-[radial-gradient(circle_at_30%_30%,rgba(96,165,250,0.55),rgba(96,165,250,0.18),transparent_70%)]"
+                    className="pointer-events-none absolute -inset-2 rounded-2xl blur-xl opacity-0 dark:opacity-70 bg-[radial-gradient(circle_at_30%_30%,rgba(53,86,130,0.55),rgba(53,86,130,0.18),transparent_70%)]"
                     aria-hidden="true"
                   />
                   <Image
@@ -237,7 +237,7 @@ export default function Header() {
                 </span>
                 <span className="relative text-lg sm:text-xl">
                   <span
-                    className="pointer-events-none absolute -inset-x-3 -inset-y-2 rounded-2xl blur-2xl opacity-0 dark:opacity-50 bg-[radial-gradient(circle_at_20%_50%,rgba(96,165,250,0.35),transparent_70%)]"
+                    className="pointer-events-none absolute -inset-x-3 -inset-y-2 rounded-2xl blur-2xl opacity-0 dark:opacity-50 bg-[radial-gradient(circle_at_20%_50%,rgba(53,86,130,0.35),transparent_70%)]"
                     aria-hidden="true"
                   />
                   <span className="relative z-10">

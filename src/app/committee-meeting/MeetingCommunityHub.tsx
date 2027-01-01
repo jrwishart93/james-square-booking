@@ -38,7 +38,7 @@ function Agenda({ meeting }: { meeting: Meeting }) {
         <ListChecks
           size={19}
           aria-hidden="true"
-          className="text-emerald-700 dark:text-emerald-300"
+          className="text-navy-700 dark:text-navy-300"
         />
         {monthLabel(meeting)} Meeting Agenda
       </h3>
@@ -235,7 +235,7 @@ export default function MeetingCommunityHub({
           className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full border-[50px] border-blue-500/10"
         />
         <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-blue-200">
-          <span className="h-2 w-2 rounded-full bg-emerald-400" />
+          <span className="h-2 w-2 rounded-full bg-navy-400" />
           James Square · Owners &amp; neighbours
         </p>
         <h1 className="relative mt-5 max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
@@ -412,7 +412,7 @@ export default function MeetingCommunityHub({
           aria-labelledby="minutes-heading"
           className="scroll-mt-24"
         >
-          <p className="text-xs font-semibold uppercase tracking-[0.15em] text-emerald-700 dark:text-emerald-300">
+          <p className="text-xs font-semibold uppercase tracking-[0.15em] text-navy-700 dark:text-navy-300">
             What was discussed
           </p>
           <h2
@@ -570,10 +570,10 @@ export default function MeetingCommunityHub({
                 </button>
               </form>
             ) : (
-              <div className="mt-5 rounded-xl border border-emerald-200 bg-white p-4 dark:border-emerald-800 dark:bg-slate-950">
+              <div className="mt-5 rounded-xl border border-navy-200 bg-white p-4 dark:border-navy-800 dark:bg-slate-950">
                 <p
                   role="status"
-                  className="text-sm font-semibold text-emerald-800 dark:text-emerald-200"
+                  className="text-sm font-semibold text-navy-800 dark:text-navy-200"
                 >
                   Meeting access unlocked
                 </p>
@@ -646,7 +646,7 @@ export default function MeetingCommunityHub({
           <section aria-labelledby="in-person-heading" className={card}>
             <DoorOpen
               aria-hidden="true"
-              className="mb-4 h-6 w-6 text-emerald-700 dark:text-emerald-300"
+              className="mb-4 h-6 w-6 text-navy-700 dark:text-navy-300"
             />
             <h2 id="in-person-heading" className="text-xl font-semibold">
               Attending in Person
@@ -851,14 +851,14 @@ export default function MeetingCommunityHub({
       <section
         id="community-whatsapp"
         aria-labelledby="whatsapp-heading"
-        className="scroll-mt-24 rounded-3xl border border-emerald-200 bg-emerald-50 p-6 sm:p-9 dark:border-emerald-800 dark:bg-emerald-950/40"
+        className="scroll-mt-24 rounded-3xl border border-navy-200 bg-navy-50 p-6 sm:p-9 dark:border-navy-800 dark:bg-navy-950/40"
       >
         <div>
           <MessageCircle
             aria-hidden="true"
-            className="mb-4 h-8 w-8 text-emerald-800 dark:text-emerald-200"
+            className="mb-4 h-8 w-8 text-navy-800 dark:text-navy-200"
           />
-          <p className="text-xs font-semibold uppercase tracking-[0.15em] text-emerald-800 dark:text-emerald-200">
+          <p className="text-xs font-semibold uppercase tracking-[0.15em] text-navy-800 dark:text-navy-200">
             Say hello to your neighbours
           </p>
           <h2
@@ -896,7 +896,7 @@ export default function MeetingCommunityHub({
             your name and telephone number.
           </p>
         </div>
-        <p className="mt-7 border-t border-emerald-200 pt-5 text-sm leading-relaxed text-emerald-950 dark:border-emerald-800 dark:text-emerald-100">
+        <p className="mt-7 border-t border-navy-200 pt-5 text-sm leading-relaxed text-navy-950 dark:border-navy-800 dark:text-navy-100">
           This is an informal community communication group and is not a
           replacement for official notices, emergency reporting or contacting
           the property factor. Please be respectful of fellow residents.

@@ -593,7 +593,7 @@ export default function FiorInfoPage() {
 
                   <a
                     href={href}
-                    className="group flex w-full flex-1 flex-col rounded-3xl border border-sky-200/80 bg-white/80 p-5 backdrop-blur-xl transition hover:border-sky-300 hover:shadow-[0_18px_50px_rgba(14,165,233,0.14)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:border-sky-400/20 dark:bg-slate-900/60 dark:hover:border-sky-400/40 dark:focus-visible:ring-offset-slate-950 sm:p-6 lg:mt-6"
+                    className="group flex w-full flex-1 flex-col rounded-3xl border border-sky-200/80 bg-white/80 p-5 backdrop-blur-xl transition hover:border-sky-300 hover:shadow-[0_18px_50px_rgba(53,86,130,0.14)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:border-sky-400/20 dark:bg-slate-900/60 dark:hover:border-sky-400/40 dark:focus-visible:ring-offset-slate-950 sm:p-6 lg:mt-6"
                   >
                     <span className="flex items-center justify-between gap-3">
                       <span className="font-mono text-xs text-slate-400 dark:text-slate-500">Part {number}</span>

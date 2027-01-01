@@ -145,7 +145,7 @@ const AskQuestion: React.FC = () => {
     return (
       <div className="max-w-xl mx-auto py-8 px-6">
         <div className="flex flex-col items-center justify-center py-16 text-center animate-fade-in">
-          <div className="bg-emerald-50 p-5 rounded-full mb-6 border border-emerald-200 shadow-[0_16px_40px_rgba(16,185,129,0.18)]">
+          <div className="bg-emerald-50 p-5 rounded-full mb-6 border border-emerald-200 shadow-[0_16px_40px_rgba(43,106,79,0.18)]">
             <CheckCircle2 className="w-12 h-12 text-emerald-600" />
           </div>
           <h2 className="text-3xl font-bold text-slate-900 mb-3 tracking-tight">Question Published!</h2>
@@ -298,7 +298,7 @@ const AskQuestion: React.FC = () => {
                     disabled={useCustomWindow}
                     className={`px-4 py-2 rounded-full text-sm font-semibold border transition-all ${
                       isActive
-                        ? 'bg-cyan-50 border-cyan-300 text-cyan-800 shadow-[0_10px_30px_rgba(6,182,212,0.1)]'
+                        ? 'bg-cyan-50 border-cyan-300 text-cyan-800 shadow-[0_10px_30px_rgba(53,86,130,0.1)]'
                         : 'bg-white border-slate-200 text-slate-700 hover:border-cyan-300 hover:text-cyan-800'
                     } ${useCustomWindow ? 'opacity-50 cursor-not-allowed' : ''}`}
                   >

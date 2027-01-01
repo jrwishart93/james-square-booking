@@ -59,11 +59,11 @@ export default function MeetingMinutes({
     <article
       id={`minutes-${minutes.meetingId}`}
       aria-labelledby={`minutes-${minutes.meetingId}-heading`}
-      className={`${card} scroll-mt-24 border-t-4 border-t-emerald-700`}
+      className={`${card} scroll-mt-24 border-t-4 border-t-navy-700`}
     >
       <div className="flex flex-wrap items-center gap-2">
         {latest && (
-          <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200">
+          <span className="rounded-full bg-navy-100 px-3 py-1 text-xs font-semibold text-navy-900 dark:bg-navy-950 dark:text-navy-200">
             Latest minutes
           </span>
         )}
@@ -88,7 +88,7 @@ export default function MeetingMinutes({
         <FileText
           size={22}
           aria-hidden="true"
-          className="mt-1 shrink-0 text-emerald-700 dark:text-emerald-300"
+          className="mt-1 shrink-0 text-navy-700 dark:text-navy-300"
         />
         Owners’ Committee Meeting · {dateLabel(minutes.date)}
       </h3>
@@ -131,12 +131,12 @@ export default function MeetingMinutes({
       <div id={bodyId} hidden={!expanded}>
         <div className="mt-7 border-t border-slate-200 pt-7 dark:border-slate-700">
           {actions.length > 0 && (
-            <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 dark:border-emerald-800 dark:bg-emerald-950/40">
-              <h4 className="flex items-center gap-2 text-sm font-semibold text-emerald-950 dark:text-emerald-100">
+            <div className="rounded-xl border border-navy-200 bg-navy-50 p-4 dark:border-navy-800 dark:bg-navy-950/40">
+              <h4 className="flex items-center gap-2 text-sm font-semibold text-navy-950 dark:text-navy-100">
                 <ClipboardCheck size={17} aria-hidden="true" />
                 Ongoing actions
               </h4>
-              <ul className="mt-3 space-y-2 text-sm leading-relaxed text-emerald-950 dark:text-emerald-100">
+              <ul className="mt-3 space-y-2 text-sm leading-relaxed text-navy-950 dark:text-navy-100">
                 {actions.map((a) => (
                   <li key={a.text}>
                     <span className="font-semibold">{a.section}:</span> {a.text}
@@ -184,7 +184,7 @@ export default function MeetingMinutes({
                         return (
                           <p
                             key={j}
-                            className="rounded-lg border-l-4 border-emerald-600 bg-emerald-50 px-4 py-3 text-emerald-950 dark:bg-emerald-950/40 dark:text-emerald-100"
+                            className="rounded-lg border-l-4 border-navy-600 bg-navy-50 px-4 py-3 text-navy-950 dark:bg-navy-950/40 dark:text-navy-100"
                           >
                             <span className="font-semibold">
                               Ongoing action:
