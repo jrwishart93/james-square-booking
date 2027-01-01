@@ -23,21 +23,43 @@
 .page button { cursor: pointer; }
 .page h1, .page h2, .page h3, .page p { margin: 0; }
 .cover { object-fit: cover; }
-.hero { display: grid; grid-template-columns: .8fr 1.2fr; gap: 40px; align-items: center; }
-.heroCopy { padding: 16px 0; animation: home-enter 500ms ease-out both; }
+/* Hero: two photos from the same viewpoint. Scrolling brings night down from the
+   sky to the rooftops. useDayToNight sets --night and --dusk. */
+.hero { --night: 0; --dusk: 0; --hero-min: 580px; --hero-width: min(100vw - 40px, 1480px); position: relative; width: var(--hero-width); margin-left: calc(50% - var(--hero-width) / 2); }
+.heroStage { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; min-height: max(var(--hero-min), 100svh - 128px); padding: 52px 52px 24px; overflow: clip; border-radius: 24px; background: #0e1b33; color: #fff; }
+.heroScene { position: absolute; inset: 0; transform: scale(calc(1 + var(--night) * .09)); transform-origin: 52% 66%; }
+.heroScene img { object-position: 50% 45%; }
+.heroDusk, .heroNight { position: absolute; inset: 0; }
+.heroDusk { opacity: var(--dusk); background: linear-gradient(to bottom, #2b2a5c 0%, #a4556a 26%, #e8985a 44%, #7a4a58 100%); mix-blend-mode: soft-light; }
+.heroNight { opacity: min(1, var(--night) * 4); -webkit-mask-image: linear-gradient(to bottom, #000 calc(var(--night) * 170% - 70%), transparent calc(var(--night) * 170%)); mask-image: linear-gradient(to bottom, #000 calc(var(--night) * 170% - 70%), transparent calc(var(--night) * 170%)); }
+.heroStage::before { content: ''; position: absolute; inset: 0; z-index: 1; opacity: calc(1 - var(--night) * .65); background: linear-gradient(100deg, rgb(9 22 46 / .74) 0%, rgb(9 22 46 / .56) 36%, rgb(9 22 46 / .12) 74%, rgb(9 22 46 / 0) 100%); -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 82%); mask-image: linear-gradient(to bottom, #000 45%, transparent 82%); pointer-events: none; }
+.heroStage > :is(.heroCopy, .status) { position: relative; z-index: 2; }
+.heroCopy { animation: home-enter 500ms ease-out both; }
+@supports (height: 100svh) {
+  /* Pinned only where the whole hero fits on screen, so nothing is ever cut off. */
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-width: 768px) and (min-height: 708px), (prefers-reduced-motion: no-preference) and (scripting: enabled) and (max-width: 767px) and (min-height: 636px) {
+    .hero { height: calc(max(var(--hero-min), 100svh - 128px) + 75svh); }
+    .heroStage { position: sticky; top: 104px; }
+  }
+}
 .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--home-accent); }
-.hero h1 { margin-top: 20px; font-size: clamp(64px, 6.5vw, 86px); font-weight: 550; line-height: .98; letter-spacing: -.065em; }
-.heroDescription { max-width: 330px; margin-top: 24px !important; font-size: 17px; line-height: 1.65; color: var(--home-muted); }
+.heroEyebrow { font-size: 13px; font-weight: 600; }
+.hero h1 { margin: 10px 0 0 -.05em; font-size: clamp(64px, 10.5vw, 152px); font-weight: 550; line-height: .95; letter-spacing: -.06em; }
+.heroDescription { max-width: 34ch; margin-top: 22px !important; font-size: 18px; line-height: 1.55; }
 .heroActions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 .button, .secondaryButton { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 12px 20px; border: 1px solid transparent; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 600; white-space: nowrap; text-decoration: none; transition: background 180ms, transform 180ms, border-color 180ms; }
 .button { background: var(--home-accent); color: #fff; }
 .button:hover { background: #163f33; }
+.heroPrimary, .heroSecondary { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 12px 22px; border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none; transition: background 180ms; }
+.heroPrimary { background: #fff; color: #17302a; }
+.heroPrimary:hover { background: #dcebe3; }
+.heroSecondary { color: #fff; border: 1px solid rgb(255 255 255 / .7); background: rgb(9 22 46 / .35); }
+.heroSecondary:hover { background: rgb(9 22 46 / .7); }
+.hero :is(.heroPrimary, .heroSecondary):focus-visible { outline-color: #fff; }
 .secondaryButton { color: var(--home-text); border-color: var(--home-border); background: var(--home-surface); }
 .secondaryButton:hover { border-color: var(--home-accent); }
 .button:active, .secondaryButton:active { transform: scale(.98); }
-.heroPhoto { position: relative; min-height: 480px; height: 100%; overflow: clip; border-radius: 16px; animation: home-enter 650ms ease-out both; }
-.heroPhoto img { object-position: center; }
-.status { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; margin-top: 28px; padding: 20px 26px; border: 1px solid var(--home-border); border-radius: 16px; background: var(--home-surface); }
+.status { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; padding: 14px 24px; color: var(--home-text); border: 1px solid var(--home-border); border-radius: 16px; background: var(--home-surface); }
 .statusIntro { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 240px; }
 .statusIntro > svg { color: var(--home-accent); flex-shrink: 0; }
 .statusIntro h2 { font-size: 16px; font-weight: 600; }
@@ -151,11 +173,9 @@
 /* Scroll-linked photos. Browsers without scroll timelines show them still.
    The frames use overflow: clip because hidden would capture the timeline. */
 @supports (animation-timeline: view()) {
-  .heroPhoto img { animation: home-photo-leave linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
   .poolPhoto img { animation: home-photo-drift linear both; animation-timeline: view(); }
   .gardenPhoto { animation: home-photo-open linear both; animation-timeline: view(); animation-range: entry 10% cover 48%; }
 }
-@keyframes home-photo-leave { to { transform: scale(1.12) translateY(4%); } }
 @keyframes home-photo-drift { from { transform: scale(1.14) translateY(-5%); } to { transform: scale(1.14) translateY(5%); } }
 @keyframes home-photo-open { from { clip-path: inset(7% 13% round 28px); } to { clip-path: inset(0 0 round 16px); } }
 @media print {
@@ -163,10 +183,7 @@
 }
 @keyframes home-enter { from { opacity: .55; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 @media (min-width: 768px) and (max-width: 1023px) {
-  .hero { gap: 24px; }
-  .hero h1 { font-size: 70px; }
-  .heroPhoto { min-height: 400px; }
-  .heroDescription { font-size: 15px; }
+  .heroStage { padding: 40px 36px 20px; }
   .newsGrid { grid-template-columns: 1.3fr 1fr; }
   .communityGrid { gap: 28px; }
   .whatsApp { padding: 25px; }
@@ -174,19 +191,24 @@
 }
 @media (max-width: 767px) {
   .page { padding-top: 0; }
-  .hero { grid-template-columns: 1fr; gap: 26px; }
-  .heroCopy { padding: 0; }
+  .hero { --hero-min: 508px; --hero-width: calc(100vw - 20px); }
+  .heroStage::before { background: linear-gradient(to bottom, rgb(9 22 46 / .7), rgb(9 22 46 / .5)); }
+  .heroStage { gap: 24px; padding: 24px 18px 10px; border-radius: 20px; }
+  .heroScene img { object-position: 60% 50%; }
   .eyebrow { letter-spacing: .1em; }
-  .hero h1 { margin-top: 16px; font-size: clamp(56px, 15vw, 76px); line-height: 1; }
-  .hero h1 br { display: none; }
-  .heroDescription { max-width: 36ch; margin-top: 18px !important; font-size: 15px; line-height: 1.65; }
-  .heroActions { margin-top: 20px; gap: 10px; }
+  .hero h1 { font-size: clamp(52px, 17vw, 92px); }
+  .heroActions { margin-top: 18px; gap: 8px; }
+  .heroPrimary, .heroSecondary { padding-inline: 17px; font-size: 14px; }
+  .heroDescription { margin-top: 16px !important; font-size: 16px; }
   .button, .secondaryButton { min-height: 44px; font-size: 13px; padding: 11px 17px; }
-  .heroPhoto { min-height: 0; aspect-ratio: 1.35; }
-  .status { margin-top: 20px; padding: 18px 18px 8px; gap: 14px; }
+  .status { padding: 12px 14px; gap: 10px; margin-inline: -8px; }
+  .statusIntro > svg { display: none; }
+  .statusIntro p { font-size: 13px; }
+  .statusLink { position: absolute; top: 2px; right: 14px; }
   .statusIntro { flex-basis: 100%; }
-  .statusList { flex-basis: 100%; justify-content: space-between; gap: 10px; }
-  .statusList li { gap: 6px; }
+  .statusList { flex-basis: 100%; justify-content: space-between; gap: 8px; }
+  .statusList li { gap: 5px; font-size: 13px; }
+  .statusList strong { padding: 3px 6px; font-size: 12px; }
   .section { margin-top: 60px; }
   .sectionHeader { margin-bottom: 20px; }
   .sectionHeader h2 { font-size: 28px; line-height: 1.18; }

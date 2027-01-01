@@ -8,6 +8,7 @@ import { ArrowDown, ArrowRight, Building2, CalendarDays, ChevronDown, KeyRound, 
 import ResidentWhatsAppGate from '@/components/community/ResidentWhatsAppGate';
 import { allFacilitiesClosed, bookingEnabled, facilitiesHeadline, facilitiesPageLinkLabel, facilityStatuses } from '@/components/home/facilityStatus';
 import { formatMeetingDate, formatMeetingTime24, upcomingMeetings, type CommitteeMeeting } from '@/lib/committeeMeetingDates';
+import { useDayToNight } from '@/components/home/useDayToNight';
 import { useScrollReveal } from '@/components/home/useScrollReveal';
 import styles from './HomePage.module.css';
 
@@ -212,26 +213,40 @@ function Explore() {
   );
 }
 
+function Hero() {
+  const heroRef = useRef<HTMLDivElement>(null);
+  useDayToNight(heroRef);
+  return (
+    <div className={styles.hero} ref={heroRef}>
+      <div className={styles.heroStage}>
+        <div className={styles.heroScene}>
+          <Image src="/images/buildingimages/Day-drone-js.png" alt="Aerial view of James Square and its garden, with Edinburgh Castle on the skyline" fill priority sizes="(max-width: 767px) 170vw, 100vw" className={styles.cover} />
+          <div className={styles.heroDusk} aria-hidden="true" />
+          <div className={styles.heroNight} aria-hidden="true">
+            <Image src="/images/buildingimages/Night-drone-js.png" alt="" fill loading="eager" fetchPriority="low" sizes="(max-width: 767px) 170vw, 100vw" className={styles.cover} />
+          </div>
+        </div>
+        <section className={styles.heroCopy} aria-labelledby="home-heading">
+          <p className={styles.heroEyebrow}>Residents’ community · Edinburgh</p>
+          <h1 id="home-heading">James Square</h1>
+          <p className={styles.heroDescription}>Your home for building updates, everyday information and life at James Square.</p>
+          <div className={styles.heroActions}>
+            <a href="#pool-safety-review" className={styles.heroPrimary}>Latest updates <ArrowDown size={17} aria-hidden="true" /></a>
+            <a href="#living-here" className={styles.heroSecondary}>Living here</a>
+          </div>
+        </section>
+        <FacilitiesStatus />
+      </div>
+    </div>
+  );
+}
+
 export default function HomePageClient() {
   const pageRef = useRef<HTMLDivElement>(null);
   useScrollReveal(pageRef);
   return (
     <div className={styles.page} ref={pageRef}>
-      <section className={styles.hero} aria-labelledby="home-heading">
-        <div className={styles.heroCopy}>
-          <p className={styles.eyebrow}>Residents’ community · Edinburgh</p>
-          <h1 id="home-heading">James <br />Square</h1>
-          <p className={styles.heroDescription}>Your home for building updates, everyday information and life at James Square.</p>
-          <div className={styles.heroActions}>
-            <a href="#pool-safety-review" className={styles.button}>Latest updates <ArrowDown size={17} aria-hidden="true" /></a>
-            <a href="#living-here" className={styles.secondaryButton}>Living here</a>
-          </div>
-        </div>
-        <div className={styles.heroPhoto}>
-          <Image src="/images/buildingimages/Day-drone-js.png" alt="Aerial view of James Square and the surrounding Edinburgh neighbourhood" fill priority sizes="(min-width: 1152px) 640px, (min-width: 768px) 58vw, 100vw" className={styles.cover} />
-        </div>
-      </section>
-      <FacilitiesStatus />
+      <Hero />
       <LatestUpdates />
       <LivingHere />
       <Community />
