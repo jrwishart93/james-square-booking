@@ -1278,7 +1278,7 @@ export default function PoolSafetyClient() {
             id="documents-heading"
             eyebrow="Document library"
             title="Documents"
-            description="Key operating and safety documents will be published here as the facility is refurbished."
+            description="These documents are not available on the website yet. Each will be added here once the committee has confirmed it."
             icon={FileText}
           />
         </Reveal>
@@ -1294,7 +1294,7 @@ export default function PoolSafetyClient() {
                   <div className="flex-1">
                     <h3 className="text-sm font-bold text-slate-950 dark:text-white">{doc.title}</h3>
                     <span className="mt-1 inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-500 dark:bg-white/10 dark:text-slate-400">
-                      Coming soon
+                      Not available yet
                     </span>
                   </div>
                 </div>
