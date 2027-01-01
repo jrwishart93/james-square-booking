@@ -270,7 +270,7 @@ const gallery: GalleryItem[] = [
     shows: 'The ventilation and dehumidification control unit for the pool hall.',
     why: 'Controls humidity to protect the building fabric and keep the air comfortable.',
     how: 'Heats and manages the pool hall air to reduce condensation and prevent moisture building up on windows, walls and cold surfaces.',
-    safety: 'The motherboard was damaged at the same time as the electrical fire in March 2026 and required replacement. The system has now been repaired and is working again.',
+    safety: 'The motherboard was damaged at the same time as the electrical fire in March 2026 and required replacement. A further repair has since been approved, but no appointment is confirmed yet. See the latest notices for progress.',
     icon: Wind,
   },
   {
@@ -562,7 +562,7 @@ const operationTopics: OperationTopic[] = [
     icon: Wind,
     summary: 'Heats and manages air to reduce condensation.',
     detail:
-      'The pool hall uses a ventilation and dehumidification system which heats and manages the air to reduce condensation and prevent moisture building up on windows, walls and cold surfaces. The motherboard was damaged at the same time as the electrical fire in March 2026 and required replacement. The system has now been repaired and is working again.',
+      'The pool hall uses a ventilation and dehumidification system which heats and manages the air to reduce condensation and prevent moisture building up on windows, walls and cold surfaces. The motherboard was damaged at the same time as the electrical fire in March 2026 and required replacement. A further repair has since been approved, but no appointment is confirmed yet. See the latest notices for progress.',
   },
 ];
 

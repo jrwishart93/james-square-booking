@@ -79,6 +79,13 @@
 .newsNotes h3 { font-size: 17px; font-weight: 600; letter-spacing: -.02em; }
 .newsNotes p { margin-top: 8px; color: var(--home-muted); font-size: 14px; line-height: 1.7; max-width: 55ch; }
 .newsNotes .textLink { font-size: 13px; margin-top: 6px; }
+.contact { display: grid; grid-template-columns: 1fr 1.25fr; gap: 20px 40px; align-items: center; padding: 24px 26px; margin-bottom: 24px; background: var(--home-tint); border: 1px solid var(--home-border); border-radius: 16px; }
+.contact h3 { font-size: 18px; font-weight: 550; letter-spacing: -.025em; }
+.contact p { margin-top: 5px; color: var(--home-muted); font-size: 14px; line-height: 1.6; }
+.contact ul { display: flex; flex-wrap: wrap; gap: 16px 36px; list-style: none; }
+.contact li span { display: block; color: var(--home-muted); font-size: 13px; }
+.contact li a { display: inline-block; padding: 5px 0; color: var(--home-accent); font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
+.surveyStory .surveyNote a { color: var(--home-accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .essentials { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--home-border); }
 .essential { position: relative; padding: 25px 20px 30px; text-decoration: none; color: var(--home-text); transition: background 180ms; }
 .essential:first-child { padding-left: 0; }
@@ -198,6 +205,7 @@
   .essential:nth-child(3) { border-left: 0; }
   .essential:nth-child(n+3) { border-top: 1px solid var(--home-border); }
   .essential > svg:first-child { margin-bottom: 16px; }
+  .contact { grid-template-columns: 1fr; padding: 22px; }
   .ownersDoor { align-items: flex-start; flex-direction: column; padding: 22px; gap: 14px; }
   .ownersDoor > span { min-height: 30px; font-size: 13px; }
   .communityGrid { grid-template-columns: 1fr; gap: 26px; }

@@ -78,6 +78,7 @@ function LatestUpdates() {
             <span>Requested payment date</span>
             <time dateTime="2027-01-07">7 January <span>2027</span></time>
           </div>
+          <p className={styles.surveyNote}>To pay, <a href="tel:+441314663001">call Myreside</a> or use the <a href="https://portal.myreside-management.co.uk/" target="_blank" rel="noopener noreferrer">Myreside owner portal</a>.</p>
           <p className={styles.surveyNote}>Check your individual notice for the exact amount. The repair figures in the reports are budget estimates, not an agreed programme of works.</p>
           <Link href="/updates#survey-update-heading" className={styles.textLink}>Survey details <ArrowRight size={17} aria-hidden="true" /></Link>
         </article>
@@ -90,7 +91,7 @@ function LatestUpdates() {
         </article>
         <article id="fior-info" data-reveal>
           <h3>Further funds received from Fior</h3>
-          <p>Myreside has confirmed receipt into the sinking fund. Allocation and reconciliation are being clarified.</p>
+          <p>Myreside has confirmed receipt into the sinking fund. The amounts are still being confirmed, so please wait for Myreside’s correspondence.</p>
           <Link href="/fior-info" className={styles.textLink}>Fior information <ArrowRight size={16} aria-hidden="true" /></Link>
         </article>
       </div>
@@ -105,6 +106,16 @@ function LivingHere() {
         <h2 id="living-heading">The everyday essentials</h2>
         <p>A quick way to find what you need.</p>
       </header>
+      <div className={styles.contact} data-reveal>
+        <div>
+          <h3>Something wrong in the building?</h3>
+          <p>Contact Myreside Management, the property factor for James Square. In danger, call 999 first.</p>
+        </div>
+        <ul>
+          <li><span>Urgent, day or night</span><a href="tel:+441314663001">0131 466 3001</a><span>then press 1</span></li>
+          <li><span>Everything else</span><a href="mailto:info@myreside-management.co.uk">info@myreside-management.co.uk</a></li>
+        </ul>
+      </div>
       <div className={styles.essentials}>
         {usefulLinks.map(({ title, body, href, icon: Icon }) => (
           <Link key={href} href={href} className={styles.essential} data-reveal>
@@ -151,7 +162,7 @@ function Community() {
         <div className={styles.communityLinks}>
           <article id="committee-meetings" data-reveal>
             <h3>Committee meetings</h3>
-            <p>{meetings === null ? 'Checking upcoming meeting dates…' : next ? `${formatMeetingDate(next)}, ${formatMeetingTime24(next)} (UK time).` : 'The next date will be published once agreed. Owners are welcome to register their interest in attending.'}</p>
+            <p>{meetings === null ? 'Checking upcoming meeting dates…' : next ? `${formatMeetingDate(next)}, ${formatMeetingTime24(next)} (UK time).` : 'The next date will be published once agreed. Meetings usually start at 18:15, in the Conservatory and on Microsoft Teams. Owners are welcome to register their interest in attending.'}</p>
             <Link href="/committee-meeting" className={styles.textLink}>Meetings and minutes <ArrowRight size={17} aria-hidden="true" /></Link>
           </article>
           <article data-reveal>

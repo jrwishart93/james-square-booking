@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Check } from 'lucide-react';
+import { bookingEnabled } from '@/components/home/facilityStatus';
 
 type Item = { id: string; title: string; detail: React.ReactNode; audience?: 'Owners' };
 
@@ -22,14 +23,17 @@ const ITEMS: Item[] = [
     title: 'Get the pool, gym and sauna access code',
     detail: (
       <>
-        You need a fob and the code. See <a href="#facilities" className="underline">Pool, gym &amp; sauna</a>.
+        {bookingEnabled
+          ? 'You need a fob and the code.'
+          : 'Not needed yet: the pool, gym and sauna are closed. You will need a fob and the code when they reopen.'}{' '}
+        See <a href="#facilities" className="underline">Pool, gym &amp; sauna</a>.
       </>
     ),
   },
   {
     id: 'whatsapp',
     title: 'Join the community WhatsApp group',
-    detail: 'The quickest way to raise an urgent problem or get advice from neighbours, especially out of hours.',
+    detail: 'For chat and advice from neighbours. Report urgent problems to Myreside, not the group.',
   },
   {
     id: 'factor',

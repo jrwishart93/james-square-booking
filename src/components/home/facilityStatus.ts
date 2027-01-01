@@ -79,11 +79,15 @@ export const facilitiesPageLinkLabel = bookingEnabled
   ? 'Book a facility'
   : 'Facility details and pool rules';
 
+/** Why the facilities are closed. Every page that gives a reason uses this sentence. */
+export const closureReason =
+  'They have been closed on safety grounds since an electrical fault in the plant room. Repairs and improvements, including to the ceiling, are needed before they can reopen.';
+
 /**
  * The standing explanation, kept in one place so every page tells the same
  * story. It swaps with the status: a closed-state paragraph must never render
  * under an Open chip, which is the contradiction this module exists to prevent.
  */
 export const facilitiesExplainer = allFacilitiesClosed
-  ? 'They have been closed since the plant room failure and remain closed on safety grounds. Repair and refurbishment options were discussed at the 2026 AGM and no reopening date has been set. Booking is unavailable until they reopen.'
+  ? `${closureReason} No reopening date has been set. Booking is unavailable until they reopen.`
   : 'Bookings are recommended for morning and evening sessions. Daytime use between 11:00 and 17:00 does not need a booking. Maximum of 2 bookings per facility per day.';

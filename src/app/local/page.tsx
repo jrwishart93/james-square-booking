@@ -31,6 +31,7 @@ import MoveInChecklist from './_components/MoveInChecklist';
 import DeliveryNote from './_components/DeliveryNote';
 import Directory from './_components/Directory';
 import LocalProjects from './_components/LocalProjects';
+import { bookingEnabled } from '@/components/home/facilityStatus';
 import { FacilitiesStatus, FireActionBlock, LegacyHashRedirect } from './_components/ClientBits';
 import { Callout, Card, Fact, Section, glass, pillButton, primaryButton, secondaryButton } from './_components/ui';
 
@@ -160,6 +161,7 @@ export default function LivingHerePage() {
                 <a href="tel:+441314663001" className={linkClass}>
                   {MYRESIDE_PHONE}
                 </a>
+                <span className="text-[color:var(--text-muted)]">24-hour emergencies: press 1</span>
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="h-4 w-4 text-[color:var(--text-muted)]" aria-hidden />
@@ -173,8 +175,7 @@ export default function LivingHerePage() {
               </li>
             </ul>
             <p className="mt-3 text-xs text-[color:var(--text-muted)]">
-              The same number is advertised for out-of-hours emergencies, but some residents have had trouble
-              getting through after hours.
+              Some residents have had trouble getting through after hours.
             </p>
             <div className="mt-auto pt-4">
               <Link href="/myreside" className={secondaryButton}>
@@ -228,12 +229,12 @@ export default function LivingHerePage() {
             </p>
             <h3 className="mt-1 text-lg font-semibold">Community WhatsApp group</h3>
             <p className="mt-2 text-sm text-[color:var(--text-muted)]">
-              The most reliable way to raise something urgent out of hours, such as a leak, a door left open or a
-              communal light out, and to get advice from other owners and residents.
+              A place to chat, share something useful and get advice from other owners and residents. Joining is
+              optional.
             </p>
             <p className="mt-3 text-sm text-[color:var(--text-muted)]">
-              For an emergency, report it to Myreside <em>and</em> post in the group, so someone is likely to see it
-              quickly.
+              Please don&rsquo;t use the group to report urgent problems such as a leak. Call Myreside instead, at any
+              hour.
             </p>
             <div className="mt-auto pt-4">
               <ResidentWhatsAppGate
@@ -312,11 +313,13 @@ export default function LivingHerePage() {
             <Card>
               <h3 className="font-semibold">Before you go</h3>
               <p className="mt-2 text-sm text-[color:var(--text-muted)]">
-                Book a slot, and read the opening hours, pool rules and safety guidance.
+                {bookingEnabled
+                  ? 'Book a slot, and read the opening hours, pool rules and safety guidance.'
+                  : 'The pool, gym and sauna are closed, so there is nothing to book at the moment. You can still read the facility details, rules and safety guidance.'}
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
                 <Link href="/book" className={primaryButton}>
-                  <CalendarCheck className="h-4 w-4" aria-hidden /> Book the pool, gym or sauna
+                  <CalendarCheck className="h-4 w-4" aria-hidden /> {bookingEnabled ? 'Book the pool, gym or sauna' : 'Facility details'}
                 </Link>
                 <Link href="/pool-safety" className={secondaryButton}>
                   Hours, rules and safety <ArrowRight className="h-4 w-4" aria-hidden />

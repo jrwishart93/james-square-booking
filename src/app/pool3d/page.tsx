@@ -6,6 +6,7 @@ import { ArrowRight, LifeBuoy } from 'lucide-react';
 
 import PoolModelSequence from '@/components/PoolModelSequence';
 import PoolBuildHero from '@/components/pool/PoolBuildHero';
+import { allFacilitiesClosed, closureReason, facilitiesHeadline } from '@/components/home/facilityStatus';
 
 const infoCards = [
   {
@@ -17,8 +18,7 @@ const infoCards = [
   },
   {
     title: 'Current repair position',
-    summary:
-      'The pool is temporarily closed following an electrical fault and issues with the ventilation/dehumidification system.',
+    summary: allFacilitiesClosed ? `${facilitiesHeadline} ${closureReason}` : facilitiesHeadline,
     details:
       'High humidity following the fault caused damage to parts of the pool area, including ceiling finishes that now require repair. Further surveys, assessments and repair works are being considered so the facilities can be reopened safely.',
   },
