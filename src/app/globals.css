@@ -619,6 +619,38 @@ body::before {
   background: color-mix(in srgb, var(--glass-bg-light) 60%, transparent);
 }
 
+/* The banner floats over page text, so it must be opaque to stay readable. */
+.consent-surface--banner {
+  background: #ffffff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.consent-btn--choice {
+  min-height: 44px;
+  background: #205b49;
+  color: #ffffff;
+}
+
+.consent-btn--choice:hover {
+  background: #163f33;
+}
+
+@media (prefers-color-scheme: dark) {
+  .consent-surface--banner {
+    background: #17251f;
+  }
+
+  .consent-btn--choice {
+    background: #9cd3b7;
+    color: #122c20;
+  }
+
+  .consent-btn--choice:hover {
+    background: #b5e3cb;
+  }
+}
+
 /* Toggle switch — Apple-style, driven entirely by the checkbox state so it
    stays keyboard operable and announceable. */
 .consent-toggle {

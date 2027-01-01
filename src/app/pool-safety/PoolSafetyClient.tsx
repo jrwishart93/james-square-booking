@@ -270,7 +270,7 @@ const gallery: GalleryItem[] = [
     shows: 'The ventilation and dehumidification control unit for the pool hall.',
     why: 'Controls humidity to protect the building fabric and keep the air comfortable.',
     how: 'Heats and manages the pool hall air to reduce condensation and prevent moisture building up on windows, walls and cold surfaces.',
-    safety: 'The motherboard was damaged at the same time as the electrical fire in March 2026 and required replacement. The system has now been repaired and is working again.',
+    safety: 'The motherboard was damaged at the same time as the electrical fire in March 2026 and required replacement. A further repair has since been approved, but no appointment is confirmed yet. See the latest notices for progress.',
     icon: Wind,
   },
   {
@@ -562,7 +562,7 @@ const operationTopics: OperationTopic[] = [
     icon: Wind,
     summary: 'Heats and manages air to reduce condensation.',
     detail:
-      'The pool hall uses a ventilation and dehumidification system which heats and manages the air to reduce condensation and prevent moisture building up on windows, walls and cold surfaces. The motherboard was damaged at the same time as the electrical fire in March 2026 and required replacement. The system has now been repaired and is working again.',
+      'The pool hall uses a ventilation and dehumidification system which heats and manages the air to reduce condensation and prevent moisture building up on windows, walls and cold surfaces. The motherboard was damaged at the same time as the electrical fire in March 2026 and required replacement. A further repair has since been approved, but no appointment is confirmed yet. See the latest notices for progress.',
   },
 ];
 
@@ -1278,7 +1278,7 @@ export default function PoolSafetyClient() {
             id="documents-heading"
             eyebrow="Document library"
             title="Documents"
-            description="Key operating and safety documents will be published here as the facility is refurbished."
+            description="These documents are not available on the website yet. Each will be added here once the committee has confirmed it."
             icon={FileText}
           />
         </Reveal>
@@ -1294,7 +1294,7 @@ export default function PoolSafetyClient() {
                   <div className="flex-1">
                     <h3 className="text-sm font-bold text-slate-950 dark:text-white">{doc.title}</h3>
                     <span className="mt-1 inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-500 dark:bg-white/10 dark:text-slate-400">
-                      Coming soon
+                      Not available yet
                     </span>
                   </div>
                 </div>

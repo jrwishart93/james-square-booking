@@ -23,6 +23,10 @@ import {
   Users,
   Waves,
 } from 'lucide-react';
+
+import { facilityStatuses } from '@/components/home/facilityStatus';
+
+const poolOpen = facilityStatuses.some((facility) => facility.key === 'pool' && facility.open);
 import type { LucideIcon } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
 
@@ -126,7 +130,7 @@ export default function CleaningPageClient() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <div className="relative isolate mx-auto max-w-5xl pb-20 text-slate-700 dark:text-slate-200 sm:pb-10">
+    <div className="relative overflow-x-clip isolate mx-auto max-w-5xl pb-20 text-slate-700 dark:text-slate-200 sm:pb-10">
       <div className="pointer-events-none absolute -left-40 top-80 -z-10 h-96 w-96 rounded-full bg-amber-200/25 blur-3xl dark:bg-amber-500/10" aria-hidden="true" />
       <div className="pointer-events-none absolute -right-40 top-[70rem] -z-10 h-96 w-96 rounded-full bg-sky-200/30 blur-3xl dark:bg-sky-500/10" aria-hidden="true" />
 
@@ -231,9 +235,15 @@ export default function CleaningPageClient() {
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#13243b] text-amber-300"><Clock3 className="h-5 w-5" aria-hidden="true" /></span>
                 <div>
                   <h3 className="text-xl font-semibold text-[#13243b] dark:text-white">Pool Cleaning Hours</h3>
-                  <p className="mt-2">The swimming pool area is closed for cleaning every day between:</p>
-                  <p className="mt-2 text-2xl font-bold text-[#13243b] dark:text-white">9:30am and 11:00am</p>
-                  <p className="mt-2 text-sm leading-6">Please avoid using the pool during these times while cleaning is taking place.</p>
+                  {poolOpen ? (
+                    <>
+                      <p className="mt-2">The swimming pool area is closed for cleaning every day between:</p>
+                      <p className="mt-2 text-2xl font-bold text-[#13243b] dark:text-white">9:30am and 11:00am</p>
+                      <p className="mt-2 text-sm leading-6">Please avoid using the pool during these times while cleaning is taking place.</p>
+                    </>
+                  ) : (
+                    <p className="mt-2">The swimming pool is closed at the moment. When it is open, it closes for cleaning every day between 9:30am and 11:00am.</p>
+                  )}
                 </div>
               </div>
             </div>

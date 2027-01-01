@@ -89,6 +89,11 @@ export default function PrivacyPolicyPage() {
               'Legitimate interests — managing Association meetings and membership enquiries',
             ],
             [
+              'Gym project volunteer offers: name, email and how you would like to help, plus an optional phone number, flat or block, availability and comments',
+              'To contact you about helping with the gym project. A phone number is only needed if you would rather be called or texted',
+              'Legitimate interests — organising volunteers for a community project',
+            ],
+            [
               'Sign-in timestamps, and an audit log of administrative actions',
               'To keep accounts secure and to show who changed what',
               'Legal obligation (UK GDPR security duty) and legitimate interests',
@@ -103,7 +108,7 @@ export default function PrivacyPolicyPage() {
 
         <p>
           We do not ask for, and do not want, information such as your date of birth, telephone
-          number except for the optional Committee WhatsApp interest described above, financial details, or any special category data (health, ethnicity, beliefs and
+          number except where it is optional for Committee WhatsApp interest or gym volunteering, as described above, financial details, or any special category data (health, ethnicity, beliefs and
           so on). Please do not include such information in message board posts or emails.
         </p>
         <p>

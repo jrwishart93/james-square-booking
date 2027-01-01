@@ -461,13 +461,14 @@ export function PoolSafetyUpdateCard({ className = '', anchor = true }: CardProp
             <p className="mt-3 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">Roof and elevation reports are available on the Myreside portal. Their figures are indicative budget estimates, rather than an agreed programme of repairs or a bill for those works.</p>
             <div className="mt-4 rounded-xl border border-sky-800/15 bg-sky-50 p-4 dark:border-sky-300/20 dark:bg-sky-950/30">
               <p className="text-sm font-semibold text-neutral-950 dark:text-white">Approximately £40 per property towards the survey itself</p>
-              <p className="mt-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">Myreside’s December correspondence requested payment by <time dateTime="2027-01-07">7 January 2027</time>. Half of the £8,232 survey cost is being met by the sinking fund. Check your individual notice for the exact amount and payment details.</p>
+              <p className="mt-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">Myreside’s December correspondence requested payment by <time dateTime="2027-01-07">7 January 2027</time>. Half of the £8,232 survey cost is being met by the sinking fund. Check your individual notice for the exact amount.</p>
+              <p className="mt-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">To arrange payment, contact Myreside on <a className="underline underline-offset-4" href="tel:+441314663001">0131 466 3001</a> or log in to the <a className="underline underline-offset-4" href="https://portal.myreside-management.co.uk/" target="_blank" rel="noopener noreferrer">Myreside owner portal</a>.</p>
             </div>
             <Link href="/owners" className={`mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-sky-800 underline-offset-4 hover:underline dark:text-sky-300 ${focusRing}`}>Owners’ information <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
           </section>
           <section className="p-5 sm:p-7" aria-labelledby="funds-update-heading">
             <h3 id="funds-update-heading" className="text-xl font-semibold tracking-tight text-neutral-950 dark:text-white">Further funds received from Fior</h3>
-            <p className="mt-3 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">Myreside has confirmed receipt of further funds from Fior into the James Square sinking fund. Allocation and reconciliation are being clarified.</p>
+            <p className="mt-3 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">Myreside has confirmed receipt of further funds from Fior into the James Square sinking fund. The amounts are still being confirmed, so no figures are given here. Please wait for Myreside’s correspondence.</p>
             <Link href="/fior-info" className={`mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-sky-800 underline-offset-4 hover:underline dark:text-sky-300 ${focusRing}`}>Fior information for owners <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
           </section>
         </div>

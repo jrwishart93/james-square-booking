@@ -289,9 +289,10 @@ export default function FiorInfoPage() {
                   </p>
                   <p>
                     Following the change of factor, correspondence took place requesting that money and communal funds
-                    held in connection with James Square be transferred to Myreside Management. At the time this page
-                    was prepared, the committee&apos;s understanding was that some funds remained outstanding and that
-                    Myreside was pursuing this separately.
+                    held in connection with James Square be transferred to Myreside Management. Myreside has
+                    since confirmed that further funds from FIOR have been received into the sinking fund. The amounts
+                    are still being confirmed, so no figures are given here. Please wait for Myreside&apos;s
+                    correspondence.
                   </p>
                 </div>
                 <p className="mt-6 border-l-2 border-sky-500 pl-4 text-[15px] font-medium leading-7 text-slate-900 dark:border-sky-400 dark:text-white">
